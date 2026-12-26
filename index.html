@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Világgazdasági és integrációs folyamatok – Vizsgakvíz</title>
+  <meta name="description" content="Interaktív, mobilbarát vizsgakvíz a 11 előadás diái alapján (118 kérdés, gyakorló és vizsga mód, magyarázatokkal)." />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --border: #26354d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Controls */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1.5px solid transparent;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: var(--surface-2);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .mode-btn strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .mode-btn small { font-size: 12px; color: var(--text-muted); line-height: 1.3; display: block; }
+
+    /* Topic list */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .topic-item.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .topic-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .topic-item.selected .topic-check {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .topic-info { flex: 1; min-width: 0; }
+    .topic-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topic-meta { font-size: 12px; color: var(--text-muted); }
+
+    .topic-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 99px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 99px;
+      transition: width 0.3s;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(220,38,38,0.25); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Quiz View */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .badge.diff-alap { background: var(--success-soft); color: var(--success); }
+    .badge.diff-közepes { background: var(--warning-soft); color: var(--warning); }
+    .badge.diff-nehéz { background: var(--danger-soft); color: var(--danger); }
+    .badge.type { background: var(--primary-soft); color: var(--primary); }
+
+    .q-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.42;
+      margin: 0 0 18px;
+    }
+
+    @media (max-width: 480px) {
+      .q-text { font-size: 16.5px; }
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.14s;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn:active:not(:disabled) { transform: scale(0.99); }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .opt-btn.selected .opt-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .opt-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explanation {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .explanation.is-correct { border-left-color: var(--success); background: var(--success-soft); }
+    .explanation.is-wrong { border-left-color: var(--danger); background: var(--danger-soft); }
+    .explanation .src {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Results */
+    .result-hero {
+      text-align: center;
+      padding: 12px 0 8px;
+    }
+
+    .score-ring {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    .grade-5, .grade-4 { background: var(--success-soft); color: var(--success); }
+    .grade-3, .grade-2 { background: var(--warning-soft); color: var(--warning); }
+    .grade-1 { background: var(--danger-soft); color: var(--danger); }
+
+    .review-item {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      font-size: 14px;
+    }
+
+    .review-item:first-child { border-top: none; }
+    .review-q { font-weight: 700; margin-bottom: 4px; }
+    .review-a { font-size: 13px; margin: 2px 0; }
+    .text-ok { color: var(--success); font-weight: 600; }
+    .text-bad { color: var(--danger); font-weight: 600; }
+    .text-muted { color: var(--text-muted); }
+
+    .hidden { display: none !important; }
+    .small-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px; }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 600; font-size: 13px; cursor: pointer; padding: 0; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .timer-pill { font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">VG</div>
+        <div class="brand-text">
+          <h1>Világgazdaság &amp; EU</h1>
+          <span>11 előadás · 118 vizsgakérdés</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" id="themeToggle" title="Sötét / világos mód" onclick="toggleTheme()">🌙</button>
+      </div>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statAnswered">0</div>
+          <div class="stat-lbl">Megválaszolt</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statAccuracy">0%</div>
+          <div class="stat-lbl">Pontosság</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMissed">0</div>
+          <div class="stat-lbl">Hibás lista</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMastered">0/118</div>
+          <div class="stat-lbl">Megoldva</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Mód választása</div>
+        <div class="mode-grid">
+          <button class="mode-btn active" id="modePractice" onclick="setMode('practice')">
+            <strong>Gyakorló mód</strong>
+            <small>Azonnali visszajelzés, magyarázat és diaforrás</small>
+          </button>
+          <button class="mode-btn" id="modeExam" onclick="setMode('exam')">
+            <strong>Vizsga mód</strong>
+            <small>Értékelés csak a végén, érdemjeggyel (0–50% elégtelen…)</small>
+          </button>
+        </div>
+
+        <div class="section-title">Nehézség</div>
+        <div class="pill-row" id="diffPills">
+          <button class="pill active" data-val="all" onclick="setDiff('all')">Mind</button>
+          <button class="pill" data-val="alap" onclick="setDiff('alap')">Alap</button>
+          <button class="pill" data-val="közepes" onclick="setDiff('közepes')">Közepes</button>
+          <button class="pill" data-val="nehéz" onclick="setDiff('nehéz')">Nehéz 🔥</button>
+        </div>
+
+        <div class="section-title">Kérdéstípus</div>
+        <div class="pill-row" id="typePills">
+          <button class="pill active" data-val="all" onclick="setType('all')">Mind</button>
+          <button class="pill" data-val="mcq" onclick="setType('mcq')">4-opciós teszt</button>
+          <button class="pill" data-val="tf" onclick="setType('tf')">Igaz / Hamis</button>
+        </div>
+
+        <div class="section-title">Hány kérdés legyen?</div>
+        <div class="pill-row" id="countPills">
+          <button class="pill" data-val="15" onclick="setCount(15)">15</button>
+          <button class="pill active" data-val="30" onclick="setCount(30)">30</button>
+          <button class="pill" data-val="50" onclick="setCount(50)">50</button>
+          <button class="pill" data-val="0" onclick="setCount(0)">Összes</button>
+        </div>
+
+        <button class="btn btn-primary" id="startBtn" onclick="startQuiz(false)">
+          Kvíz indítása
+        </button>
+
+        <div class="btn-row">
+          <button class="btn btn-danger" id="missedBtn" onclick="startQuiz(true)" disabled>
+            Hibásak gyakorlása (0)
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <div class="section-title" style="margin:0;">Témakörök (1–11. előadás)</div>
+          <button class="link-btn" id="toggleAllTopicsBtn" onclick="toggleAllTopics()">Egyik sem</button>
+        </div>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+
+      <div class="small-note">
+        Az eredményeid a böngészőben automatikusan mentődnek.
+        <button class="link-btn" onclick="resetProgress()">Adatok törlése</button>
+      </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="quizView" class="hidden">
+      <div class="quiz-meta">
+        <span id="quizCounter">1 / 30</span>
+        <span class="timer-pill hidden" id="quizTimer">00:00</span>
+        <button class="link-btn" onclick="confirmExit()">Kilépés</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+
+      <div class="card">
+        <div class="badges" id="qBadges"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="qOptions"></div>
+        <div id="qExp" class="explanation hidden"></div>
+
+        <div class="btn-row" style="margin-top: 18px;">
+          <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Következő kérdés →</button>
+        </div>
+      </div>
+
+      <div class="small-note" id="kbHint">Tipp gépen: 1–4 billentyűkkel válaszolhatsz, Enterrel lépsz tovább.</div>
+    </div>
+
+    <!-- RESULT VIEW -->
+    <div id="resultView" class="hidden">
+      <div class="card result-hero">
+        <div class="score-ring" id="resPercent">0%</div>
+        <div class="text-muted" id="resFraction">0 / 0 helyes válasz</div>
+        <div id="resGrade" class="grade-pill grade-1">1 – Elégtelen</div>
+        <div class="small-note" style="margin-top:10px;">
+          Ponthatárok: 0–50% (1) · 51–63% (2) · 64–76% (3) · 77–88% (4) · 89–100% (5)
+        </div>
+        <div class="btn-row" style="margin-top: 16px;">
+          <button class="btn btn-primary" id="retryWrongBtn" onclick="retrySessionWrong()">Hibásak újra</button>
+          <button class="btn btn-secondary" onclick="goHome()">Főmenü</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Témakörök szerinti teljesítmény</div>
+        <div id="topicBreakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <div class="section-title" style="margin:0;">Részletes áttekintés</div>
+          <button class="link-btn" onclick="toggleWrongOnlyReview()" id="reviewFilterBtn">Csak a hibásak</button>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// Világgazdasági és integrációs folyamatok – Vizsgaszintű kérdésbank
+// Minden kérdés közvetlenül az 1–11. előadás diáiból származik.
+
+const TOPICS = [
+  { id: 't1', name: '1–2. Bevezetés, kapitalizmus & globalizáció', short: 'Globalizáció' },
+  { id: 't2', name: '3. A kapitalizmus történelmi fejlődése I.', short: 'Feudalizmus & kapit.' },
+  { id: 't3', name: '4. Ipari forradalom & gyarmatosítás', short: 'Ipari forr. & gyarm.' },
+  { id: 't4', name: '5. Népesség, népesedés & migráció', short: 'Népesedés' },
+  { id: 't5', name: '6–8. Erőforrások, energia & környezet', short: 'Erőforrások' },
+  { id: 't6', name: '9. Miért az EU? Integrációelmélet', short: 'Integrációelmélet' },
+  { id: 't7', name: '10. Az EU története (12 lépés)', short: 'EU története' },
+  { id: 't8', name: '11. Politikaalkotás & EU intézmények', short: 'EU intézmények' },
+];
+
+const QUESTIONS = [
+  // ======================== 1–2. BEVEZETÉS, KAPITALIZMUS & GLOBALIZÁCIÓ ========================
+  {
+    id: 1, topic: 't1', type: 'mcq', diff: 'közepes',
+    q: 'Mi alapján végzi a Világbank az országok négy jövedelmi csoportba történő besorolását?',
+    options: [
+      'Az előző évi egy főre jutó GNI alapján, Atlas-módszer szerinti árfolyamon',
+      'Az adott évi egy főre jutó nominális GDP alapján, vásárlóerő-paritáson (PPP)',
+      'A hároméves átlagos GDP-növekedési ütem és a HDI-index kombinációja alapján',
+      'Az államháztartási egyenleg és az egy főre jutó exportérték alapján'
+    ],
+    answer: 0,
+    exp: 'A Világbank minden év július 1-jén frissíti a 4 jövedelmi kategóriát az előző évi, Atlas-módszerrel számított egy főre jutó GNI (USD) alapján.',
+    src: '1. ea., 43–47. dia'
+  },
+  {
+    id: 2, topic: 't1', type: 'mcq', diff: 'nehéz',
+    q: 'A 2024. júliusi Világbank-besorolás szerint melyik összeghatár felett számít egy ország „magas jövedelműnek” (egy főre jutó GNI)?',
+    options: [
+      '14 006 USD felett',
+      '4 516 USD felett',
+      '11 450 USD felett',
+      '22 000 USD felett'
+    ],
+    answer: 0,
+    exp: 'A 2024. júliusi határok: alacsony < $1145; alsó közepes $1146–$4515; felső közepes $4516–$14005; magas $14006 felett.',
+    src: '1. ea., 47. dia'
+  },
+  {
+    id: 3, topic: 't1', type: 'tf', diff: 'közepes',
+    q: 'A „második világ” fogalma a hidegháborús terminológiában a Szovjetuniót és Kelet-Európát jelölte, amely a szocializmus felbomlásával elavulttá vált.',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz. Az első világ a fejlett piacgazdaságok, a második a Szovjetunió és Kelet-Európa, a harmadik Latin-Amerika, Afrika, Közel-Kelet és Ázsia kevésbé fejlett országai.',
+    src: '1. ea., 36. dia'
+  },
+  {
+    id: 4, topic: 't1', type: 'mcq', diff: 'nehéz',
+    q: 'A 2020-as Top 100 gazdaság listáján (országok GDP-je és nagyvállalatok árbevétele együtt) hogyan oszlott meg a 100 szereplő?',
+    options: [
+      '57 ország és 43 nagyvállalat',
+      '68 ország és 32 nagyvállalat',
+      '43 ország és 57 nagyvállalat',
+      '50 ország és 50 nagyvállalat'
+    ],
+    answer: 0,
+    exp: 'A Világbank és a Fortune 2020-as adatai alapján a top 100 gazdaságból 57 ország és 43 nagyvállalat volt (összesen 92 473 mrd $).',
+    src: '1. ea., 68. dia / 2. ea., 17. dia'
+  },
+  {
+    id: 5, topic: 't1', type: 'mcq', diff: 'közepes',
+    q: 'Melyik három világváros alkotja a beruházások globalizációjának három fő pénzügyi központját?',
+    options: [
+      'New York, London, Tokió',
+      'New York, Frankfurt, Sanghaj',
+      'London, Párizs, Hongkong',
+      'Washington, Brüsszel, Szingapúr'
+    ],
+    answer: 0,
+    exp: 'A beruházások globalizációjának három kiemelt központja (világvárosa): New York, London és Tokió.',
+    src: '1. ea., 69. dia / 2. ea., 18. dia'
+  },
+  {
+    id: 6, topic: 't1', type: 'mcq', diff: 'nehéz',
+    q: 'Mit jelent a „transzmaterializáció” fogalma a telephelyi specializáció összefüggésében?',
+    options: [
+      'Az inputok helyettesíthetőségét, amely megváltoztatta a természeti erőforrások szerepét',
+      'A feldolgozóipari gyárak visszatelepítését a centrum országokba',
+      'A fizikai javak teljes felváltását pénzügyi derivatívákkal',
+      'A multinacionális vállalatok székhelyeinek áthelyezését adóparadicsomokba'
+    ],
+    answer: 0,
+    exp: 'Transzmaterializáció = az inputok helyettesíthetősége; emiatt a termelés eredeti tényezőinek (erőforrások, lakosság) szerepe csökken, a humántőkéé nő.',
+    src: '1. ea., 71. dia / 2. ea., 20. dia'
+  },
+  {
+    id: 7, topic: 't1', type: 'tf', diff: 'közepes',
+    q: 'A beruházások globalizációjára jellemző trend szerint a centrum országok által exportált FDI aránya folyamatosan nő.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Az előadás szerint éppen az ellenkezője a trend: a centrum országok által exportált FDI aránya CSÖKKEN, miközben az exportorientált iparosítást végrehajtó országokba áramló FDI nő.',
+    src: '1. ea., 69. dia / 2. ea., 18. dia'
+  },
+  {
+    id: 8, topic: 't1', type: 'mcq', diff: 'közepes',
+    q: 'Melyik fogalom írja le azt a jelenséget, amikor a globális erők és a helyi tradíciók/önellátás igénye egyszerre léteznek és kölcsönösen formálják egymást?',
+    options: [
+      'Glokalizáció',
+      'Amerikanizáció',
+      'Transzmaterializáció',
+      'Polarizáció'
+    ],
+    answer: 0,
+    exp: 'A globalizáció és a helyi sokszínűség/tradíciók együttes létezését és kölcsönös formálását nevezzük „glokalizációnak”.',
+    src: '1. ea., 75. dia / 2. ea., 26. dia'
+  },
+  {
+    id: 9, topic: 't1', type: 'mcq', diff: 'alap',
+    q: 'Melyek a kapitalizmusban működő inputpiacok (termelési tényezők)?',
+    options: [
+      'Tőke, munka, föld',
+      'Fogyasztási cikkek, szolgáltatások, tőke',
+      'Pénz, információ, technológia',
+      'Vám, adó, támogatás'
+    ],
+    answer: 0,
+    exp: 'Az inputpiacokon a tőke, a munka és a föld áramlik – ezek szükségesek a termékek és szolgáltatások (outputok) előállításához.',
+    src: '1. ea., 11. dia'
+  },
+  {
+    id: 10, topic: 't1', type: 'tf', diff: 'nehéz',
+    q: 'Az előadás szerint napjainkban a nemzetközi kereskedelem főszereplői már nem elsősorban az országok, hanem a transznacionális vállalatok (TNC-k).',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz. A nemzetközi kereskedelem jórészt vállalaton belül vagy vállalatok között zajlik.',
+    src: '1. ea., 66. dia / 2. ea., 15. dia'
+  },
+  {
+    id: 11, topic: 't1', type: 'mcq', diff: 'közepes',
+    q: 'Melyik állítás IGAZ a gazdasági növekedés három lehetséges környezeti akadályára vonatkozóan az előadás alapján?',
+    options: [
+      'Csökkenő energiakínálat, erőforráskínálat, környezeti degradáció',
+      'Túl magas népesség, alacsony adókulcsok, csökkenő kereskedelem',
+      'A tercier szektor bővülése, automatizáció, urbanizáció',
+      'Csökkenő FDI, magas infláció, kulturális homogenizáció'
+    ],
+    answer: 0,
+    exp: 'A három akadály: csökkenő energiakínálat, erőforráskínálat és környezeti degradáció.',
+    src: '1. ea., 77. dia / 2. ea., 28. dia'
+  },
+  {
+    id: 12, topic: 't1', type: 'mcq', diff: 'nehéz',
+    q: 'A 2025–2026-os előadásdiák szerint melyik négy ország áll a világ legnagyobb gazdaságainak élén (nominális GDP szerint, csökkenő sorrendben)?',
+    options: [
+      'USA, Kína, Németország, Japán',
+      'USA, Kína, Japán, Németország',
+      'USA, Kína, India, Németország',
+      'Kína, USA, Németország, Egyesült Királyság'
+    ],
+    answer: 0,
+    exp: 'A 13. dián szereplő adatok szerint: USA ($32,38 ezer mrd, 2026), majd Kína ($19,23), Németország ($4,74) és Japán ($4,19 ezer mrd, 2025).',
+    src: '1. ea., 13. dia'
+  },
+  {
+    id: 13, topic: 't1', type: 'mcq', diff: 'közepes',
+    q: 'Mi a különbség a GDP definíciója szerint a „terület” és a „végső felhasználás” szempontjából?',
+    options: [
+      'Egy adott területen, adott idő alatt (1 év) előállított végső felhasználásra szánt javak összértéke',
+      'Egy ország állampolgárai által bárhol a világon előállított összes félkész és késztermék értéke',
+      'Csak az exportált áruk és szolgáltatások éves összértéke csökkentve az importtal',
+      'Egy ország lakosságának éves átlagos megtakarítása és fogyasztása'
+    ],
+    answer: 0,
+    exp: 'GDP = egy területen, adott idő alatt (1 év) előállított végső felhasználásra szánt termékek és szolgáltatások összességének értéke.',
+    src: '1. ea., 13. dia'
+  },
+  {
+    id: 14, topic: 't1', type: 'tf', diff: 'alap',
+    q: 'A globalizáció az előadás meghatározása szerint természetéből fakadóan pozitív folyamat, hátrányai csak átmenetiek.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Nem tekinthetünk rá természetéből fakadóan pozitív vagy negatív folyamatként – mindkét hatás jelentkezik.',
+    src: '1. ea., 60. dia / 2. ea., 9. dia'
+  },
+  {
+    id: 15, topic: 't1', type: 'mcq', diff: 'nehéz',
+    q: 'Az előadás vizsgakövetelményei szerint hány százaléktól jár jeles (5) érdemjegy?',
+    options: [
+      '89–100%',
+      '85–100%',
+      '91–100%',
+      '88–100%'
+    ],
+    answer: 0,
+    exp: 'Értékelés: 0–50% (1), 51–63% (2), 64–76% (3), 77–88% (4), 89–100% (5).',
+    src: '1. ea., 2. dia / 9. ea., 3. dia'
+  },
+  {
+    id: 16, topic: 't1', type: 'mcq', diff: 'közepes',
+    q: 'Melyik tényező csökkenti az előadás szerint a telephelyi specializációban a hagyományos lokalizációs előnyöket, és növeli a helyszínek közötti gazdasági különbségeket?',
+    options: [
+      'A humántőke szerepének felértékelődése és a TNC-k optimális telephelyválasztása',
+      'A nyersanyagkészletek egyenletes globális eloszlása',
+      'A nemzetállamok teljes bezárkózása és a kvóták bevezetése',
+      'A tercier szektor háttérbe szorulása a mezőgazdaság javára'
+    ],
+    answer: 0,
+    exp: 'A termelés eredeti tényezőinek (lakosság, erőforrások) szerepe csökken, a humántőkéé nő; a TNC-k az optimális helyszínt keresik minden funkcióhoz, növelve a különbségeket.',
+    src: '2. ea., 20. dia'
+  },
+
+  // ======================== 3. A KAPITALIZMUS TÖRTÉNELMI FEJLŐDÉSE I. ========================
+  {
+    id: 17, topic: 't2', type: 'mcq', diff: 'nehéz',
+    q: 'Milyen hatással volt az 1347–1351-es bubópestis Európa feudális gazdaságára?',
+    options: [
+      'Európa lakosságának ¼-ét megölte, munkaerőhiányt okozott és gyengítette a jobbágyság jogrendszerét',
+      'Megduplázta a földesúri bevételeket és megerősítette a jobbágyi kötöttségeket',
+      'Földben gazdag, munkaerőben gazdag területté tette Európát',
+      'Véget vetett a bankok és kereskedelmi központok felemelkedésének'
+    ],
+    answer: 0,
+    exp: 'A pestis Európa népességének ¼-ét elpusztította; földben szegény/munkaerőben gazdag területből munkaerőben szegény/földben gazdag lett, lehetővé téve a jobbágyok elvándorlását.',
+    src: '3. ea., 9. dia'
+  },
+  {
+    id: 18, topic: 't2', type: 'mcq', diff: 'közepes',
+    q: 'Hol kezdődött el a kapitalizmus kialakulása a 3. előadás szerint?',
+    options: [
+      'Észak-Itáliában (városállamokban)',
+      'Angliában, a textilgyárakkal',
+      'Spanyolországban, az Újvilág felfedezése után',
+      'A Német-Római Birodalom belső területein'
+    ],
+    answer: 0,
+    exp: 'A kapitalizmus Észak-Itáliában kezdődött, és történetének jelentős részét városállamok (nem nemzetállamok) jellemezték, kiterjedt mediterrán kereskedelemmel.',
+    src: '3. ea., 12. dia'
+  },
+  {
+    id: 19, topic: 't2', type: 'mcq', diff: 'közepes',
+    q: 'Melyik kereskedelmi szövetség kötötte össze a 15. században az Északi- és a Balti-tenger menti városokat és fejedelemségeket?',
+    options: [
+      'A Hanza-szövetség',
+      'A Zollverein',
+      'A Vesztfáliai Liga',
+      'A Mediterrán Kereskedelmi Unió'
+    ],
+    answer: 0,
+    exp: 'A Hanza-szövetség az Északi- és Balti-tenger menti városok laza kapcsolata volt, amely elősegítette a kapitalizmust támogató kereskedőosztály kialakulását.',
+    src: '3. ea., 13. dia'
+  },
+  {
+    id: 20, topic: 't2', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik évben írták alá a vesztfáliai békét, és mi volt a fő jelentősége a nemzetközi politikában?',
+    options: [
+      '1648 – legalizálta a nemzetállamot és a be nem avatkozás elvét',
+      '1815 – létrehozta az Európai Szövetséget és eltörölte a vámokat',
+      '1494 – felosztotta Európát két vallási övezetre',
+      '1789 – rögzítette az emberi jogokat és a szabadkereskedelem elvét'
+    ],
+    answer: 0,
+    exp: 'Az 1648-as vesztfáliai béke meghatározta a korai modern Európa nemzetállami határait, és legalizálta a nemzetállamot valamint a be nem avatkozás elvét.',
+    src: '3. ea., 28. dia'
+  },
+  {
+    id: 21, topic: 't2', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik korai részvénytársaság szerepel példaként a modern értékpapírpiacok előzményeként a 3. előadásban?',
+    options: [
+      'Hudson’s Bay Company (1670)',
+      'Brit Kelet-indiai Társaság (1600)',
+      'Holland Nyugat-indiai Társaság (1621)',
+      'Fugger Kereskedelmi Társaság (1525)'
+    ],
+    answer: 0,
+    exp: 'A Pénzügyek dián kifejezetten az 1670-es Hudson’s Bay Co. szerepel példaként a részvénytársaságokra.',
+    src: '3. ea., 18. dia'
+  },
+  {
+    id: 22, topic: 't2', type: 'tf', diff: 'közepes',
+    q: 'A piacok először a kapitalizmusban alakultak ki, a prekapitalista társadalmakban egyáltalán nem léteztek.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! A piacok NEM a kapitalizmusban alakultak ki, korábban is léteztek (csak fejletlenek voltak). Egyedül a kapitalizmusban jelentenek azonban az erőforrások allokációjának legfontosabb módját.',
+    src: '3. ea., 16. dia'
+  },
+  {
+    id: 23, topic: 't2', type: 'mcq', diff: 'közepes',
+    q: 'Melyik NEM tartozik a feudalizmusnak az előadásban felsorolt jellemzői közé?',
+    options: [
+      'A pénz volt az általános értékmérő és a munka árucikké vált',
+      'Az egyház volt a domináns politikai/ideológiai intézmény',
+      'A városokban céhek termelték az árukat',
+      'A nép korlátozott társadalmi mobilitású, földhöz kötött jobbágy volt'
+    ],
+    answer: 0,
+    exp: 'A pénz általános értékmérővé válása és a munka árucikké válása már a KAPITALIZMUS jellemzője, nem a feudalizmusé.',
+    src: '3. ea., 5., 17–18. dia'
+  },
+  {
+    id: 24, topic: 't2', type: 'mcq', diff: 'közepes',
+    q: 'Mi jellemezte a távolsági kereskedelmet a kapitalizmust megelőzően a kapitalista korszakhoz képest?',
+    options: [
+      'Korábban döntően luxustermékekre korlátozódott, a kapitalizmusban a mindennapi termékekre is kiterjed',
+      'Korábban csak élelmiszerekre, a kapitalizmusban kizárólag luxuscikkekre irányult',
+      'Korábban a komparatív előnyre épült, később az abszolút önellátásra',
+      'Korábban gyorsabb és olcsóbb volt a céhes szabályozás miatt'
+    ],
+    answer: 0,
+    exp: 'A kapitalizmus előtt a kereskedelem döntően a luxustermékekre korlátozódott; a piaci társadalmakban mindenféle termékkel zajlik a luxustól a mindennapi javakig.',
+    src: '3. ea., 21. dia'
+  },
+  {
+    id: 25, topic: 't2', type: 'mcq', diff: 'nehéz',
+    q: 'Hogyan segítette a protestáns reformáció az előadás szerint a kapitalizmus kialakulását?',
+    options: [
+      'A késleltetett jutalmazás, a megtakarítás és a munka mint morális kötelezettség révén segítette a tőkefelhalmozást',
+      'Eltörölte a magántulajdont és kolostori gazdálkodásra helyezte a hangsúlyt',
+      'Betiltotta a hitelezést és a bankok működését Európában',
+      'Megerősítette az arisztokrácia születési előjogait a burzsoáziával szemben'
+    ],
+    answer: 0,
+    exp: 'A reformáció hangsúlyozta az egyén szerepét, a késleltetett jutalmazást, a megtakarítást és az anyagi sikert mint Isten dicsőségét – ez elősegítette a tőkefelhalmozást.',
+    src: '3. ea., 22. dia'
+  },
+  {
+    id: 26, topic: 't2', type: 'mcq', diff: 'alap',
+    q: 'Melyik állítás írja le pontosan a „nemzetállam” fogalmát?',
+    options: [
+      'Amikor a politikai határok és a nemzeti határok egybeesnek',
+      'Olyan állam, amelyben nincs közös nyelv, de egységes a pénzrendszer',
+      'Két vagy több városállam laza kereskedelmi szövetsége',
+      'Olyan birodalom, amely több kontinenst irányít gyarmatokon keresztül'
+    ],
+    answer: 0,
+    exp: 'Nemzetállam akkor jön létre, amikor a politikai (állami) és a nemzeti határok egybeesnek.',
+    src: '3. ea., 27. dia'
+  },
+  {
+    id: 27, topic: 't2', type: 'tf', diff: 'nehéz',
+    q: 'A 11. századi mezőgazdasági forradalom többek között a nehézeke és a vízikerék alkalmazásán alapult.',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz. Ez indította el a fokozatos elmozdulást, a földterületek növelését és a városi expanziót (pl. „newtowns”, „villanovas”).',
+    src: '3. ea., 9. dia'
+  },
+  {
+    id: 28, topic: 't2', type: 'mcq', diff: 'közepes',
+    q: 'Melyik nyomtatási évszám segítette döntően a feudális rendet destabilizáló új ideológiák elterjedését?',
+    options: ['1450', '1347', '1517', '1648'],
+    answer: 0,
+    exp: 'A 22. dia kifejezetten az 1450-es nyomtatást emeli ki az új ideológiák elterjedésének katalizátoraként.',
+    src: '3. ea., 22. dia'
+  },
+
+  // ======================== 4. IPARI FORRADALOM & GYARMATOSÍTÁS ========================
+  {
+    id: 29, topic: 't3', type: 'mcq', diff: 'nehéz',
+    q: 'A Kondratyev hosszú hullámok közül melyik ágazat jellemezte a NEGYEDIK hullámot (1940-es évektől az 1980-as évekig)?',
+    options: [
+      'Petrokémia és repülőgépgyártás',
+      'Acél-, üveg- és autógyártás',
+      'Elektronika és üzleti szolgáltatások',
+      'Gőzerő és nehézipar beindulása'
+    ],
+    answer: 0,
+    exp: '1.: textilipar (1770–1820); 2.: gőzerő/nehézipar (1820–1880); 3.: acél/üveg/autó (1880–1930); 4.: petrokémia/repülőgépgyártás (1940–1980); 5.: elektronika/üzleti szolgáltatások (1980–).',
+    src: '4. ea., 16. dia'
+  },
+  {
+    id: 30, topic: 't3', type: 'mcq', diff: 'közepes',
+    q: 'Hány évvel Britannia iparosodása után terjedt el az ipari forradalom az európai kontinensen?',
+    options: ['Kb. 50 évvel később', 'Kb. 10 évvel később', 'Kb. 150 évvel később', 'Ugyanabban az évtizedben'],
+    answer: 0,
+    exp: 'Britannia volt az első iparosodott ország; kb. 50 évvel később terjedt át a kontinensre (Szajna alsó folyása, Pó-völgye, Ruhr-vidék, Skandinávia).',
+    src: '4. ea., 11. dia'
+  },
+  {
+    id: 31, topic: 't3', type: 'mcq', diff: 'közepes',
+    q: 'Melyik ország lépett ki 1868-ban a hosszú elszigeteltség korszakából, és vált az első nem európai ipari hatalommá?',
+    options: ['Japán', 'Kína', 'India', 'Dél-Korea'],
+    answer: 0,
+    exp: 'Japán 1868-ban lépett ki elszigeteltségéből, megmenekült a gyarmatosítástól és az első nem európai ipari hatalommá vált.',
+    src: '4. ea., 15., 23. dia'
+  },
+  {
+    id: 32, topic: 't3', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik két ország dominált az európai gyarmatosítás ELSŐ (preindusztriális merkantilista) hullámában?',
+    options: [
+      'Spanyolország és Portugália',
+      'Nagy-Britannia és Franciaország',
+      'Hollandia és Belgium',
+      'Németország és Olaszország'
+    ],
+    answer: 0,
+    exp: 'Az első hullámban (merkantilista korszak) Spanyolország és Portugália dominált; a másodikban (ipari forradalom) Nagy-Britannia és másodikként Franciaország.',
+    src: '4. ea., 24. dia'
+  },
+  {
+    id: 33, topic: 't3', type: 'mcq', diff: 'közepes',
+    q: 'Melyik egyezmény osztotta fel az Újvilágot Spanyolország és Portugália között 1494-ben?',
+    options: [
+      'A Tordesillas-i egyezmény',
+      'A Berlini Konferencia',
+      'A Vesztfáliai béke',
+      'A Madridi szerződés'
+    ],
+    answer: 0,
+    exp: '1494-ben a Tordesillas-i egyezmény osztotta fel az Újvilágot Spanyolország és Portugália között. (Afrika felosztása: 1884-es Berlini Konferencia.)',
+    src: '4. ea., 26. dia'
+  },
+  {
+    id: 34, topic: 't3', type: 'mcq', diff: 'közepes',
+    q: 'Mi volt az 1884-es Berlini Konferencia fő eredménye?',
+    options: [
+      'Felosztotta Afrikát az európai gyarmatosító hatalmak között',
+      'Megszüntette a rabszolgaságot Afrikában és függetlenséget adott',
+      'Elindította a brit textilipar expanzióját Indiában',
+      'Lezárta az ópiumháborúkat Kínában'
+    ],
+    answer: 0,
+    exp: 'Az 1884-es Berlini Konferencia átrajzolta Afrika térképét és felosztotta a kontinenst az európai gyarmatosítók (Br, Fr, Holl, Sp, No, Por, Bel) között.',
+    src: '4. ea., 28–29. dia'
+  },
+  {
+    id: 35, topic: 't3', type: 'mcq', diff: 'nehéz',
+    q: 'Mi volt az 1857-es indiai szipojlázadás egyik közvetlen következménye?',
+    options: [
+      'A lázadás elbukott, és a Brit Kelet-indiai Társaság feloszlott',
+      'India azonnal elnyerte függetlenségét a Brit Birodalomtól',
+      'A mogul textilipar újra átvette a domináns szerepet',
+      'Franciaország átvette India gyarmatosítását'
+    ],
+    answer: 0,
+    exp: 'A szipojlázadás (1857) India első függetlenségi harca volt; végül elbukott, és a Brit Kelet-indiai Társaság feloszlott.',
+    src: '4. ea., 31. dia'
+  },
+  {
+    id: 36, topic: 't3', type: 'mcq', diff: 'nehéz',
+    q: 'Miért értékesítettek a britek ópiumot Kínában a 19. században, és mekkora lett a függőség aránya?',
+    options: [
+      'A Kínával szembeni kereskedelmi deficit kiegyenlítésére; a kínai felnőttek 12%-a vált függővé',
+      'A japán konkurencia kiszorítására; a kínai felnőttek 35%-a vált függővé',
+      'Csak gyógyászati célra; a függőség 2% alatt maradt',
+      'A selyemút fenntartására; a felnőttek 20%-a vált függővé'
+    ],
+    answer: 0,
+    exp: 'A brit ópiumértékesítés válasz volt a Kínával szembeni kereskedelmi deficitre; megfordította a fizetési mérleget, de a kínai felnőttek 12%-a függővé vált.',
+    src: '4. ea., 33. dia'
+  },
+  {
+    id: 37, topic: 't3', type: 'tf', diff: 'közepes',
+    q: 'Kínát formálisan a 19. század második felében Nagy-Britannia teljes egészében gyarmatosította, akárcsak Indiát.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Kínát formálisan sohasem gyarmatosították, hanem egy „hajlékony és együttműködő kormányzattal” működött.',
+    src: '4. ea., 32. dia'
+  },
+  {
+    id: 38, topic: 't3', type: 'mcq', diff: 'közepes',
+    q: 'Mit jelent a gyarmatosítás következményeként említett „polarizált földrajz”?',
+    options: [
+      'A gyarmati kikötővárosok dominánssá válását és a gyarmatosítók igényeire szabott szállítási hálózatot',
+      'A bennszülött városok központi szerepének megerősödését a tengerpartokkal szemben',
+      'Az északi és déli félteke azonos ütemű iparosodását',
+      'A mezőgazdasági területek egyenletes szétosztását a helyiek között'
+    ],
+    answer: 0,
+    exp: 'Polarizált földrajz: a kikötővárosok váltak dominánssá, a szállítási hálózatok pedig a gyarmatosítók (és nem a helyi lakosság) igényeit szolgálták ki.',
+    src: '4. ea., 36. dia'
+  },
+  {
+    id: 39, topic: 't3', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik párosítás HELYES a nyugaton tanult függetlenségi vezetők és országaik tekintetében?',
+    options: [
+      'Kwame Nkrumah – Ghána; Ho Si Minh – Vietnám; Mohandász Gandhi – India',
+      'Kwame Nkrumah – Nigéria; Ho Si Minh – Laosz; Mohandász Gandhi – Pakisztán',
+      'Kwame Nkrumah – Algéria; Ho Si Minh – Kambodzsa; Mohandász Gandhi – India',
+      'Kwame Nkrumah – Kenya; Ho Si Minh – Kína; Mohandász Gandhi – Srí Lanka'
+    ],
+    answer: 0,
+    exp: 'A 39. dián pontosan ez a hármas szerepel: Kwame Nkrumah (Ghána), Ho Si Minh (Vietnám), Mohandász Gandhi (India).',
+    src: '4. ea., 39. dia'
+  },
+  {
+    id: 40, topic: 't3', type: 'mcq', diff: 'alap',
+    q: 'Hogyan definiálja a 4. előadás a „termelékenységet”?',
+    options: [
+      'Az adott inputvolumennel előállítható output szintje',
+      'Az egy év alatt eladott termékek teljes árbevétele',
+      'A vállalatnál dolgozó munkások számának és a béreknek a hányadosa',
+      'A gyárak energiakibocsátásának és tőkeállományának összege'
+    ],
+    answer: 0,
+    exp: 'Termelékenység = az adott inputvolumennel előállítható output szintje.',
+    src: '4. ea., 7. dia'
+  },
+  {
+    id: 41, topic: 't3', type: 'tf', diff: 'közepes',
+    q: 'Az ipari forradalom meghatározható az „élettelen energiaforrások” (folyóvíz, fa, szén, kőolaj, földgáz) kihasználásaként is.',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz, és mindegyik energiaforrásnak sajátos térszerkezeti következménye volt.',
+    src: '4. ea., 4. dia'
+  },
+  {
+    id: 42, topic: 't3', type: 'mcq', diff: 'nehéz',
+    q: 'Mikor zajlott a bokszerlázadás Kínában a britek ellen az előadás szerint?',
+    options: ['1889–1901', '1840–1842', '1857–1859', '1911–1914'],
+    answer: 0,
+    exp: 'Az előadás 23. diája szerint a bokszerlázadás Kínában 1889–1901 között zajlott.',
+    src: '4. ea., 23. dia'
+  },
+
+  // ======================== 5. NÉPESSÉG, NÉPESEDÉS & MIGRÁCIÓ ========================
+  {
+    id: 43, topic: 't4', type: 'mcq', diff: 'közepes',
+    q: 'A 2026-os előadásadat szerint mekkora a Föld teljes népessége, és hány százaléka él Ázsiában?',
+    options: [
+      '8,32 milliárd fő; kb. 60%-a él Ázsiában',
+      '7,97 milliárd fő; kb. 45%-a él Ázsiában',
+      '9,10 milliárd fő; kb. 75%-a él Ázsiában',
+      '8,02 milliárd fő; kb. 50%-a él Ázsiában'
+    ],
+    answer: 0,
+    exp: '2026. okt. 5-i adat: 8,32 milliárd fő, ebből Ázsia 4,871 milliárd (~60%). Európa <10% (743 millió), Afrika ~18% (1,51 milliárd).',
+    src: '5. ea., 4., 7., 13. dia'
+  },
+  {
+    id: 44, topic: 't4', type: 'mcq', diff: 'nehéz',
+    q: 'A 70-es szabály alapján hány év alatt duplázódna meg a világ népessége a 2024. évi 0,87%-os éves növekedési ütem mellett?',
+    options: ['Kb. 80,5 év', 'Kb. 61,0 év', 'Kb. 45,2 év', 'Kb. 102,4 év'],
+    answer: 0,
+    exp: '70 ÷ 0,87 = 80,46 év (azaz 2104-re duplázódna meg ezen az ütemen).',
+    src: '5. ea., 33. dia'
+  },
+  {
+    id: 45, topic: 't4', type: 'mcq', diff: 'közepes',
+    q: 'Melyik ország rendelkezik a legnagyobb népsűrűséggel az előadás példái közül (1350 fő/km²)?',
+    options: ['Banglades', 'India', 'Kína', 'Hollandia'],
+    answer: 0,
+    exp: 'Banglades: ~173 millió ember Iowa államnyi területen (1350 fő/km²). Összehasonlításképp: Magyarország 106 fő/km², USA 38 fő/km².',
+    src: '5. ea., 25. dia'
+  },
+  {
+    id: 46, topic: 't4', type: 'mcq', diff: 'közepes',
+    q: 'Mit jelent Malthus elméletében a „pozitív fék” és a „preventív fék” közötti különbség?',
+    options: [
+      'Preventív: a termékenységi ráta önkéntes csökkenése; Pozitív: halál, betegség, éhínség, háború',
+      'Preventív: háborúk és járványok; Pozitív: technológiai innováció és műtrágyázás',
+      'Preventív: állami bevándorlási tilalom; Pozitív: családtervezési támogatás',
+      'Preventív: gazdasági növekedés; Pozitív: a mezőgazdasági földek bővítése'
+    ],
+    answer: 0,
+    exp: 'Malthus szerint vagy preventív fékek (csökkenő termékenység), vagy pozitív fékek (a természet által hozott halál, betegség, éhínség, háború) állítják meg a népességnövekedést.',
+    src: '5. ea., 36. dia'
+  },
+  {
+    id: 47, topic: 't4', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik évben és milyen címmel jelent meg a Római Klub neomalthusiánus jelentése?',
+    options: [
+      '1972 – „A növekedés határai”',
+      '1962 – „Néma tavasz”',
+      '1987 – „Közös jövőnk”',
+      '1954 – „A népesség válsága”'
+    ],
+    answer: 0,
+    exp: 'A Római Klub (neomalthusiánusok) 1972-ben adta ki „A növekedés határai” című művét számítógépes modellezésre építve.',
+    src: '5. ea., 40–41. dia'
+  },
+  {
+    id: 48, topic: 't4', type: 'mcq', diff: 'közepes',
+    q: 'Mi jellemzi a demográfiai átmenet elméletének (DÁE) 2. szakaszát (korai ipari társadalom)?',
+    options: [
+      'Magas születési ráta, gyorsan csökkenő halálozási ráta, gyorsan emelkedő növekedési ráta',
+      'Magas születési és magas halálozási ráta, nulla körüli növekedés',
+      'Csökkenő születési ráta, alacsony halálozási ráta, visszaeső növekedés',
+      'Alacsony születési és alacsony halálozási ráta, stagnáló népesség'
+    ],
+    answer: 0,
+    exp: '1.: magas szül., magas hal.; 2.: magas szül., gyorsan csökkenő hal. → népességrobbanás; 3.: csökkenő szül., alacsony hal.; 4.: mindkettő alacsony.',
+    src: '5. ea., 43. dia'
+  },
+  {
+    id: 49, topic: 't4', type: 'mcq', diff: 'nehéz',
+    q: 'Mi a demográfiai átmenet elméletének (DÁE) fő kritikája az előadás szerint?',
+    options: [
+      'Nyugati tapasztalatokra épült; nem nyugati országokban a halálozási ráta sokkal gyorsabban csökkent',
+      'Csak a városokra érvényes, a vidéki területeken soha nem figyelhető meg',
+      'Figyelmen kívül hagyja, hogy a születési ráta valaha csökkenhet',
+      'Kizárólag a 20. század végére volt igaz, az ipari forradalom idejére nem'
+    ],
+    answer: 0,
+    exp: 'A DÁE kritikája: nyugati mintákból származik, és a nem nyugati társadalmakban a demográfiai változások (főleg a halálozás csökkenése) sokkal gyorsabban következtek be.',
+    src: '5. ea., 62. dia'
+  },
+  {
+    id: 50, topic: 't4', type: 'tf', diff: 'közepes',
+    q: 'Malthus előrejelzése szerint a népesség lineárisan (számtani sor szerint), az élelmiszertermelés pedig exponenciálisan (mértani sor szerint) nő.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Pont fordítva: Malthus szerint a NÉPESSÉG nő exponenciálisan (mértani), az ÉLELMISZERTERMELÉS pedig lineárisan (számtani).',
+    src: '5. ea., 36., 38. dia'
+  },
+  {
+    id: 51, topic: 't4', type: 'mcq', diff: 'közepes',
+    q: 'Melyik időszakban születtek a „baby boomerek”?',
+    options: ['1946–1964', '1930–1945', '1965–1980', '1950–1972'],
+    answer: 0,
+    exp: 'A baby boomerek 1946–1964 között születtek (az USA lakosságának 40%-át adták, a világtörténelem legnagyobb generációja).',
+    src: '5. ea., 71. dia'
+  },
+  {
+    id: 52, topic: 't4', type: 'mcq', diff: 'alap',
+    q: 'Melyik sor tartalmaz KIZÁRÓLAG toló (push) tényezőket a migrációban?',
+    options: [
+      'Nincs munkahely, alacsonyak a bérek, éhínség, háború',
+      'Munkalehetőség, magasabb bérek, képzési lehetőségek, háború',
+      'Városi életmód, földhiány, politikai biztonság',
+      'Jobb oktatás, alacsony bérek, éhínség'
+    ],
+    answer: 0,
+    exp: 'Push (toló) tényezők = rossz körülmények a kiinduló helyen (nincs munka, alacsony bér, nincs föld, éhínség, háború). Pull = vonzó célállomás.',
+    src: '5. ea., 72. dia'
+  },
+  {
+    id: 53, topic: 't4', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik ábrázolt időszakban érte el a világ népessége a leggyorsabban a következő 1 milliárd főt (mindössze 11 év alatt)?',
+    options: [
+      'Az 5. milliárdot (1976–1987)',
+      'A 3. milliárdot (1931–1960)',
+      'A 8. milliárdot (2011–2023)',
+      'A 2. milliárdot (1850–1930)'
+    ],
+    answer: 0,
+    exp: 'Az 5. milliárd elérése mindössze 11 évbe telt (1976–1987). A 6., 7. és 8. milliárd egyaránt 12–12 év volt.',
+    src: '5. ea., 31. dia'
+  },
+  {
+    id: 54, topic: 't4', type: 'tf', diff: 'közepes',
+    q: 'A népesség természetes növekedési rátája (NGR) figyelembe veszi a nettó migrációt is.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! NGR = éves születési ráta − éves halálozási ráta. A migrációt csak a teljes lakosságváltozás képlete tartalmazza.',
+    src: '5. ea., 33. dia'
+  },
+  {
+    id: 55, topic: 't4', type: 'mcq', diff: 'közepes',
+    q: 'Milyen összefüggést mutat az előadás a gyermekvállalás alternatívaköltsége és a nők iskolázottsága között?',
+    options: [
+      'A nők iskolázottságának és jövedelmének emelkedésével nő a gyermekvállalás alternatívaköltsége, így csökken a termékenységi ráta',
+      'A magasabb iskolázottság csökkenti az alternatívaköltséget és növeli a termékenységi rátát',
+      'Nincs kimutatható kapcsolat a két tényező között',
+      'A gyermekvállalás alternatívaköltsége csak a fejlődő országokban létezik'
+    ],
+    answer: 0,
+    exp: 'A jövedelem és az iskolázottság emelkedésével a munkából való kiesés (alternatívaköltség) nő, ezért csökken a teljes termékenységi ráta.',
+    src: '5. ea., 52. dia'
+  },
+
+  // ======================== 6–8. ERŐFORRÁSOK, ENERGIA & KÖRNYEZET ========================
+  {
+    id: 56, topic: 't5', type: 'mcq', diff: 'nehéz',
+    q: 'Mi a pontos különbség az „erőforrások” (resources) és a „készletek” (reserves) között?',
+    options: [
+      'A készletek az erőforrásoknak az a része, ami a jelenlegi technológia és árak mellett gazdaságosan kitermelhető',
+      'Az erőforrások csak nem megújulóak, a készletek csak megújulóak',
+      'A készletek még felfedezetlenek, az erőforrások pedig már kitermelt anyagok',
+      'Nincs különbség, a két fogalom szinonimája egymásnak'
+    ],
+    answer: 0,
+    exp: 'Erőforrás = minden, ami valaha nyereségesen kitermelhető; Készlet = a ma ismert, mai árakon és technológiával gazdaságosan kitermelhető rész; Reménybeli készlet = becsült jövőbeli bővülés.',
+    src: '6. ea., 5. dia'
+  },
+  {
+    id: 57, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'Kihez kötődik „A közlegelő tragédiája” elmélet, és mit mond ki?',
+    options: [
+      'Garrett Hardin – korlátos közvagyonhoz való korlátlan hozzáférés túlhasználathoz és pusztuláshoz vezet',
+      'Thomas Malthus – a termőföld kimerülése elkerülhetetlenül háborúhoz vezet',
+      'Adam Smith – a közjavak magánosítása csökkenti a társadalmi hatékonyságot',
+      'David Ricardo – a csökkenő hozadék törvénye miatt a bányászat veszteségessé válik'
+    ],
+    answer: 0,
+    exp: 'Garrett Hardin: ha egy korlátos közvagyonhoz az egyének korlátlanul férhetnek hozzá, az a közvagyon pusztulásához vezet (globális közjavak problémája).',
+    src: '6. ea., 5. dia'
+  },
+  {
+    id: 58, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'Mi a különbség az „alultápláltság” és a „krónikus rosszultápláltság” között?',
+    options: [
+      'Alultápláltság: kalóriabevitel hiánya; Krónikus rosszultápláltság: fehérje, vitaminok és alapvető tápanyagok hiánya',
+      'Alultápláltság: csak gyermekeket érint; Rosszultápláltság: csak időseket',
+      'Alultápláltság: fejlett országokra jellemző; Rosszultápláltság: fejlődőkre',
+      'Nincs különbség, mindkettő a kalóriatöbbletre utal'
+    ],
+    answer: 0,
+    exp: 'Alultápláltság = elégtelen kalóriabevitel; krónikus rosszultápláltság = minőségi éhezés (fehérje, vitaminok, alapvető tápanyagok hiánya).',
+    src: '6. ea., 13. dia'
+  },
+  {
+    id: 59, topic: 't5', type: 'tf', diff: 'nehéz',
+    q: 'Az előadás szerint a nagybirtokok területegységre vetítve termelékenyebbek, mint a kis, gondosan művelt gazdaságok.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Az előadás kifejezetten kiemeli: a kis, gondosan művelt birtokok területegységre tekintve TERMELÉKENYEBBEK, mint a nagybirtokok.',
+    src: '6. ea., 30. dia'
+  },
+  {
+    id: 60, topic: 't5', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik elemcsoport alkotja a ritkaföldfémeket a 6. előadás alapján?',
+    options: [
+      'A lantanoidák (15 elem) + szkandium (Sc) és ittrium (Y)',
+      'A nemesgázok + lítium és kobalt',
+      'Az aktinoidák + arany és platina',
+      'A vas, réz, alumínium és mangán ötvözetei'
+    ],
+    answer: 0,
+    exp: 'Ritkaföldfémek = lantanoidák (rendszám 57–71) + szkandium (Sc) + ittrium (Y).',
+    src: '6. ea., 36. dia'
+  },
+  {
+    id: 61, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'A világ népességének mekkora hányada él a fejlődő országokban, és a világ energiájának hány százalékát használják fel?',
+    options: [
+      'A lakosság 80%-a, az energia 30%-a',
+      'A lakosság 60%-a, az energia 50%-a',
+      'A lakosság 75%-a, az energia 15%-a',
+      'A lakosság 50%-a, az energia 20%-a'
+    ],
+    answer: 0,
+    exp: 'A fejlődő országokban él a világ lakosságának 80%-a, akik az energia 30%-át használják fel.',
+    src: '6. ea., 40. dia / 7. ea., 4. dia'
+  },
+  {
+    id: 62, topic: 't5', type: 'mcq', diff: 'nehéz',
+    q: 'Mekkora a földgázkészletek megoszlása a 6–7. előadás szerint?',
+    options: [
+      '40% Oroszország és Közép-Ázsia; 34% Közel-Kelet',
+      '66% Közel-Kelet; 15% Észak-Amerika',
+      '50% USA és Kanada; 25% Európa',
+      '45% Afrika; 35% Dél-Amerika'
+    ],
+    answer: 0,
+    exp: 'Olaj: 2/3 Közel-Kelet. Földgáz: 40% Oroszország és Közép-Ázsia, 34% Közel-Kelet. (Kimerülés 2010-es becslése: olaj 40, földgáz 60, szén 300 év.)',
+    src: '6. ea., 56. dia / 7. ea., 20. dia'
+  },
+  {
+    id: 63, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'Mi a különbség a nukleáris HASADÁS és a nukleáris FÚZIÓ között?',
+    options: [
+      'Hasadás: nagy uránatomok szétesése (radioaktív hulladékkal); Fúzió: kisebb atomok egyesülése (nem keletkezik radioaktív hulladék, iparilag még nem elérhető)',
+      'A fúzió már a legtöbb mai atomerőműben működik, a hasadás még csak kísérleti fázisban van',
+      'A hasadás nem termel hulladékot, míg a fúzió Yucca Mountainben tárolandó',
+      'Mindkét folyamat fosszilis energiahordozót használ'
+    ],
+    answer: 0,
+    exp: 'A mai erőművek hasadással működnek (pl. TMI 1979, Csernobil 1986 balesetek). A fúzió a Nap működéséhez hasonló, tiszta, de iparilag még nem elérhető.',
+    src: '7. ea., 48. dia'
+  },
+  {
+    id: 64, topic: 't5', type: 'mcq', diff: 'nehéz',
+    q: 'A 8. előadás szerint mitől függ ELSŐSORBAN, hogy a természeti erőforrás egy ország számára „átok” vagy „áldás” lesz-e?',
+    options: [
+      'Az intézmények minőségétől',
+      'Az ország földrajzi méretétől és tengerparti kijáratától',
+      'Kizárólag a kitermelt nyersanyag világpiaci árától',
+      'A népesség átlagéletkorától'
+    ],
+    answer: 0,
+    exp: '„Hogy átok lesz-e a természeti erőforrás, avagy áldás, elsősorban az intézmények minőségén múlik.”',
+    src: '8. ea., 8. dia'
+  },
+  {
+    id: 65, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'Melyik tartozik a nyersanyagátok MAKROÖKONÓMIAI csatornái közé (és nem a politikai gazdaságtaniak közé)?',
+    options: [
+      'A „holland kór” és a volatilis világpiaci nyersanyagárak',
+      'A járadékvadászat és a korrupció',
+      'A hatalmi elit vetélkedése és a polgárháború',
+      'Az állam kikerülése az adófizetők ellenőrzése alól'
+    ],
+    answer: 0,
+    exp: 'Makroökonómiai csatornák: holland kór, torz munkaerőkereslet, volatilis világpiaci árak, fejletlen gazd./pü. intézmények. A többi politikai gazdaságtani indok.',
+    src: '8. ea., 8. dia'
+  },
+  {
+    id: 66, topic: 't5', type: 'mcq', diff: 'alap',
+    q: 'Melyik definíció írja le pontosan a „fenntartható fejlődést”?',
+    options: [
+      'Olyan fejlődés, amely kielégíti a jelen generációk szükségleteit anélkül, hogy csökkentené a jövendő generációk képességét saját szükségleteik kielégítésére',
+      'A gazdasági növekedés teljes leállítása a környezetvédelem érdekében',
+      'A fosszilis energiahordozók maximális kitermelése a rövid távú jólét érdekében',
+      'Kizárólag az újrahasznosítási arány növelése az ipari országokban'
+    ],
+    answer: 0,
+    exp: 'Ez a Brundtland-definíció szerepel szó szerint a 7. és 8. előadásban; a hangsúly a hosszú távú fejlődésen és a hatékonyságon van.',
+    src: '7. ea., 65. dia / 8. ea., 18. dia'
+  },
+  {
+    id: 67, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'Mit jelent a „nempontszerű” vízszennyező forrás?',
+    options: [
+      'Diffúz (nem egyetlen meghatározott helyszínhez köthető) szennyezőforrás',
+      'Egy konkrét gyár szennyvízkifolyója',
+      'Kizárólag az óceánok olajszennyezése',
+      'Csak a radioaktív hulladék tárolása'
+    ],
+    answer: 0,
+    exp: 'Pontszerű = meghatározott helyszín; nempontszerű = diffúz helyszínek.',
+    src: '7. ea., 61. dia / 8. ea., 14. dia'
+  },
+  {
+    id: 68, topic: 't5', type: 'tf', diff: 'közepes',
+    q: 'Az USA-ban él a világ lakosságának kb. 5%-a, miközben a világ energiafogyasztásának kb. 1/3-át adja.',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz (FIGURE 4.14). Hasonlóan: USA + Kanada + Európa + Oroszország együtt a lakosság 20%-a, de az energia 75%-át fogyasztja.',
+    src: '6. ea., 42., 49. dia'
+  },
+  {
+    id: 69, topic: 't5', type: 'mcq', diff: 'nehéz',
+    q: 'Az előadás szerint melyik ország energiaellátásának kb. 10%-a származik geotermikus energiából?',
+    options: ['Új-Zéland', 'Japán', 'Ausztrália', 'Kína'],
+    answer: 0,
+    exp: 'A 7. előadás 48. diája Új-Zélandot emeli ki (energiaellátásának 10%-a geotermikus).',
+    src: '7. ea., 48. dia'
+  },
+  {
+    id: 70, topic: 't5', type: 'mcq', diff: 'közepes',
+    q: 'Melyik 5 ország rendelkezik jelentős készletekkel legalább 6 stratégiai ásványból?',
+    options: [
+      'Ausztrália, Kanada, Dél-Afrika, USA, Oroszország',
+      'Kína, Brazília, India, Németország, Japán',
+      'Szaúd-Arábia, USA, Norvégia, Mexikó, Nigéria',
+      'Ausztrália, Kína, Kongó, Chile, Indonézia'
+    ],
+    answer: 0,
+    exp: 'A 6. előadás 31. diája ezt az ötöt sorolja fel: Ausztrália, Kanada, Dél-Afrika, USA és Oroszország.',
+    src: '6. ea., 31. dia'
+  },
+
+  // ======================== 9. MIÉRT VAN SZÜKSÉG AZ EU-RA & INTEGRÁCIÓELMÉLET ========================
+  {
+    id: 71, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'Mi a legfontosabb különbség a szabadkereskedelmi övezet és a vámunió között Balassa Béla (1961) lépcsőfokai szerint?',
+    options: [
+      'A vámunióban közös külső vám és közös külkereskedelmi politika is van, a szabadkereskedelmi övezetben minden tag önálló nemzeti vámpolitikát folytat',
+      'A szabadkereskedelmi övezetben már a munkaerő is szabadon áramlik, a vámunióban nem',
+      'A vámunió közös valutát jelent, a szabadkereskedelmi övezet csak kedvezményes vámokat',
+      'A szabadkereskedelmi övezet szupranacionális szervekkel rendelkezik, a vámunió nem'
+    ],
+    answer: 0,
+    exp: 'Szabadkereskedelmi övezet: belső liberalizáció, de önálló külső vámok (→ eredetigazolás kell). Vámunió: + közös külső vámok és kereskedelempolitika.',
+    src: '9. ea., 30. dia'
+  },
+  {
+    id: 72, topic: 't6', type: 'mcq', diff: 'közepes',
+    q: 'Mi a helyes sorrend Balassa Béla gazdasági integrációs lépcsőfokain (alacsonyabbtól a legmagasabbig)?',
+    options: [
+      'Preferenciális vámövezet → Szabadkereskedelmi övezet → Vámunió → Közös piac → Egységes piac → Gazdasági unió → Politikai unió',
+      'Szabadkereskedelmi övezet → Közös piac → Vámunió → Gazdasági unió → Politikai unió',
+      'Vámunió → Preferenciális övezet → Egységes piac → Közös piac → Politikai unió',
+      'Közös piac → Szabadkereskedelmi övezet → Vámunió → Egységes piac → Gazdasági unió'
+    ],
+    answer: 0,
+    exp: 'A 7 fokozat sorrendje pontosan: preferenciális → szkv. övezet → vámunió → közös piac → egységes piac → gazdasági unió → politikai unió.',
+    src: '9. ea., 28., 30–31. dia'
+  },
+  {
+    id: 73, topic: 't6', type: 'mcq', diff: 'közepes',
+    q: 'Mit jelent a „negatív” és a „pozitív” integráció különbsége?',
+    options: [
+      'Negatív: kereskedelmi korlátozások (vámok, kvóták) lebontása; Pozitív: új közös intézmények és mechanizmusok kialakítása',
+      'Negatív: válság által okozott dezintegráció; Pozitív: békés bővülés',
+      'Negatív: gazdasági unió; Pozitív: szabadkereskedelmi övezet',
+      'Negatív: nemzeti kormányok ellenállása; Pozitív: az EP támogatása'
+    ],
+    answer: 0,
+    exp: 'Negatív integráció = mesterséges akadályok (vámok, kvóták) leépítése. Pozitív integráció = centralizált irányítást igénylő közös intézmények és mechanizmusok kiépítése.',
+    src: '9. ea., 44. dia'
+  },
+  {
+    id: 74, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'Hogyan értelmezte Balassa Béla (1962) az integrációt mint „folyamatot” és mint „állapotot”?',
+    options: [
+      'Folyamatként a diszkrimináció megszüntetésére irányuló intézkedések; állapotként a diszkrimináció hiánya',
+      'Folyamatként a bővítés; állapotként a közös valuta bevezetése',
+      'Folyamatként a parlamentarizmus; állapotként a föderáció',
+      'Folyamatként a vámunió; állapotként a szabadkereskedelem'
+    ],
+    answer: 0,
+    exp: 'Szó szerint: folyamat = a gazdasági egységek közötti diszkrimináció megszüntetésére tett intézkedések; állapot = a diszkrimináció hiánya.',
+    src: '9. ea., 27., 45. dia'
+  },
+  {
+    id: 75, topic: 't6', type: 'mcq', diff: 'közepes',
+    q: 'Melyik megközelítés kapcsolódik a „hazák Európája” (kormányközi) elképzeléshez?',
+    options: [
+      'A pluralista megközelítés',
+      'A föderalista (szupranacionalista) megközelítés',
+      'A tranzakcionalista megközelítés',
+      'A neoklasszikus liberális iskola'
+    ],
+    answer: 0,
+    exp: 'Pluralista = a nemzetállamok szuverenitásán alapuló kormányközi együttműködés („hazák Európája”), elutasítja a föderációt.',
+    src: '9. ea., 47. dia'
+  },
+  {
+    id: 76, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'A protekcionizmus melletti érvek közül melyik tartozik a „potenciálisan megalapozott” (3. csoport) indokok közé?',
+    options: [
+      'A cserearány javítása optimális vámmal (csak nagy országoknál) és a kiskorú iparág érv',
+      'A merkantilizmus és a megtorló vámok',
+      'Az olcsó külföldi munka versenye és az érdekcsoport-elmélet',
+      'Nemzetbiztonság és kulturális hagyományok'
+    ],
+    answer: 0,
+    exp: '1. gazd.-on kívüli: nemzetbizt., kultúra, környezet. 2. megalapozatlan: merkantilizmus, érdekcsoport, olcsó munka, megtorló vám. 3. potenciálisan megalapozott: optimális vám, kiskorú iparág, munkanélküliség.',
+    src: '9. ea., 19–21. dia'
+  },
+  {
+    id: 77, topic: 't6', type: 'mcq', diff: 'közepes',
+    q: 'Mit nevezünk „fogyasztói többletnek”?',
+    options: [
+      'A maximális összeg, amit a fogyasztó még hajlandó lenne fizetni, mínusz a tényleges vételár',
+      'A tényleges eladási ár mínusz a termelő határköltsége',
+      'A háztartások éves megtakarításának és adóinak összege',
+      'Az importált és exportált javak közötti árkülönbség'
+    ],
+    answer: 0,
+    exp: 'Fogyasztói többlet = fizetési hajlandóság − tényleges ár. Termelői többlet = eladási ár − határköltség.',
+    src: '9. ea., 17. dia'
+  },
+  {
+    id: 78, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'Kihez kapcsolódik a „biztonsági közösség” fogalma az integrációelmélet tranzakcionalista irányzatában?',
+    options: ['Karl Deutsch (1957)', 'Balassa Béla (1961)', 'Paul-Henri Spaak', 'Palánkai Tibor (1999)'],
+    answer: 0,
+    exp: 'Karl Deutsch (1957): az integrációt egy régióban elért biztonságként, „biztonsági közösség” kialakulásaként definiálta.',
+    src: '9. ea., 35. dia'
+  },
+  {
+    id: 79, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'Mi jellemzi a „kölcsönös függés” (interdependencia) és az egyszerű „összekapcsolódás” különbségét Keohane és Nye (1977) szerint?',
+    options: [
+      'Kölcsönös függésnél a tranzakcióknak viszonos költséghatásai vannak; ahol nincsenek, ott csak összekapcsolódás',
+      'A kölcsönös függés csak két ország között, az összekapcsolódás több ország között létezik',
+      'Az összekapcsolódás mélyebb fokozat, mint az interdependencia',
+      'A kettő teljesen azonos fogalom'
+    ],
+    answer: 0,
+    exp: 'Keohane–Nye (1977): interdependenciáról akkor beszélünk, ha a tranzakcióknak kölcsönös költséghatásai vannak.',
+    src: '9. ea., 37. dia'
+  },
+  {
+    id: 80, topic: 't6', type: 'mcq', diff: 'közepes',
+    q: 'Miért tekinthető az EU jogrendje „kivételesnek” a nemzetközi szervezetek között?',
+    options: [
+      'Szupranacionális jellegű: a nemzeti törvénykezés mellé/fölé autonóm jogrendet teremtett, az EU jog közvetlen és elsődleges',
+      'Minden tagállam bármikor figyelmen kívül hagyhatja az uniós rendeleteket',
+      'Csak ajánlásokat adhat ki, kötelező érvényű jogszabályt nem',
+      'Nem szükséges szerződéses felhatalmazás a döntéseihez'
+    ],
+    answer: 0,
+    exp: 'Az EU nem nemzetállam (csak abban dönthet, amiben megállapodtak), de nem is átlagos nemzetközi szervezet: autonóm, közvetlen és elsődleges jogrenddel bír.',
+    src: '9. ea., 50. dia'
+  },
+  {
+    id: 81, topic: 't6', type: 'mcq', diff: 'alap',
+    q: 'Melyik az Európai Unió hivatalos mottója, amely a 9. előadásban is szerepel?',
+    options: [
+      '„Egyesülve a sokféleségben”',
+      '„Béke, biztonság, szabadság”',
+      '„Egy piac, egy nép, egy valuta”',
+      '„Szolidaritás és versenyképesség”'
+    ],
+    answer: 0,
+    exp: '„Egyesülve a sokféleségben” – az európai azonosságtudat és sokféleség alapelve.',
+    src: '9. ea., 63. dia'
+  },
+  {
+    id: 82, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'Mikor és hol fogadták el az Európai Unió Alapjogi Chartáját?',
+    options: ['2000 decemberében, Nizzában', '1992 februárjában, Maastrichtban', '2007 decemberében, Lisszabonban', '1986 februárjában, Luxemburgban'],
+    answer: 0,
+    exp: 'A 64. dia szerint: 2000 dec. Nizza – Európai Unió Alapjogi Chartája.',
+    src: '9. ea., 64. dia'
+  },
+  {
+    id: 83, topic: 't6', type: 'tf', diff: 'közepes',
+    q: 'A szabadkereskedelmi övezetben a nemzeti vámkülönbségek kijátszása ellen úgynevezett „eredetigazolásokat” és helyi tartalom előírásokat alkalmaznak.',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz! Mivel nincs közös külső vám, ezzel akadályozzák meg, hogy a külső országok a legalacsonyabb vámú tagállamon keresztül vigyék be az árut.',
+    src: '9. ea., 30. dia'
+  },
+  {
+    id: 84, topic: 't6', type: 'mcq', diff: 'közepes',
+    q: 'Melyik állítás IGAZ a „kiskorú iparág” (infant industry) protekcionista érvre?',
+    options: [
+      'Átmeneti védelmet javasol olyan új iparágaknak, amelyek később versenyképessé válhatnak, de gondos mérlegelést igényel',
+      'Örökös vámvédelmet ír elő minden mezőgazdasági ágazatnak',
+      'A gazdaságon kívüli érvek (nemzetbiztonság) közé tartozik',
+      'Csak a már fejlett, érett iparágakra vonatkozik'
+    ],
+    answer: 0,
+    exp: 'A kiskorú iparág érv a potenciálisan megalapozott indokok közé tartozik (a dián példaként a brazil számítógépipar szerepel).',
+    src: '9. ea., 21. dia'
+  },
+  {
+    id: 85, topic: 't6', type: 'mcq', diff: 'nehéz',
+    q: 'Mi a különbség a „közös piac” és az „egységes piac” között?',
+    options: [
+      'Az egységes piac a vámunión és a termelési tényezők szabadságán túl a nem vámjellegű korlátokat (határformalitások, standardok, adóharmonizáció) is lebontja',
+      'A közös piac már közös pénzt is jelent, az egységes piac nem',
+      'Az egységes piac csak az áruk kereskedelmére vonatkozik',
+      'A közös piac a politikai unió szinonimája'
+    ],
+    answer: 0,
+    exp: 'Közös piac = áruk + tőke + munkaerő szabad áramlása. Egységes piac = belső piaci viszonyok a nem vámjellegű akadályok lebontásával.',
+    src: '9. ea., 30. dia'
+  },
+
+  // ======================== 10. AZ EU TÖRTÉNETE (12 LÉPÉS) ========================
+  {
+    id: 86, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Ki indította el 1923-ban a Páneurópai mozgalmat?',
+    options: [
+      'Richard Coudenhove-Kalergi',
+      'Aristide Briand',
+      'Jean Monnet',
+      'Eduard Herriot'
+    ],
+    answer: 0,
+    exp: '1923: Richard Coudenhove-Kalergi – Páneurópai mozgalom; 1926 Bécs: Első Páneurópai Kongresszus. (1929/30: Aristide Briand.)',
+    src: '10. ea., 4. dia / 9. ea., 58. dia'
+  },
+  {
+    id: 87, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Mi volt az 1932-es Tardieu-terv lényege?',
+    options: [
+      '5 dunai állam preferenciális vámrendszere',
+      'Német–francia szén- és acélközösség létrehozása',
+      'Az európai közös valuta azonnali bevezetése',
+      'Csehszlovák–német–lengyel katonai szövetség'
+    ],
+    answer: 0,
+    exp: '1932 André Tardieu terve: 5 dunai állam preferenciális vámrendszere. (1930 Beneš javaslata: csehszlovák–magyar–osztrák vámszövetség.)',
+    src: '10. ea., 5. dia'
+  },
+  {
+    id: 88, topic: 't7', type: 'mcq', diff: 'közepes',
+    q: 'Melyik évben alapították az ESzAK-ot és mikor írták alá a Római Szerződéseket?',
+    options: ['1951 és 1957', '1950 és 1958', '1952 és 1960', '1949 és 1957'],
+    answer: 0,
+    exp: '1. lépés: 1951 ESzAK; 2. lépés: 1957 Római Szerződések (EGK, EURATOM).',
+    src: '10. ea., 17–18., 37. dia'
+  },
+  {
+    id: 89, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik eseményhez kötődik az „üres székek politikája” és az 1966-os Luxemburgi kompromisszum?',
+    options: [
+      'Charles de Gaulle francia elnök fellépéséhez a szupranacionális többségi szavazás ellen',
+      'Nagy-Britannia első csatlakozási kérelmének jóváhagyásához',
+      'Az euró bevezetésének elhalasztásához',
+      'A kelet-közép-európai bővítés elutasításához'
+    ],
+    answer: 0,
+    exp: '1965–66: üres székek válsága (de Gaulle), amelyet az 1966-os Luxemburgi kompromisszum zárt le. Ezután 1968. július 1-jén megvalósult a vámunió.',
+    src: '10. ea., 22. dia'
+  },
+  {
+    id: 90, topic: 't7', type: 'mcq', diff: 'közepes',
+    q: 'Mikor volt a vámunió teljes megvalósulásának dátuma?',
+    options: ['1968. július 1.', '1958. január 1.', '1993. január 1.', '1973. január 1.'],
+    answer: 0,
+    exp: '1968. július 1.: Vámunió. (1993. január 1.: Egységes piac és Maastrichti Szerződés.)',
+    src: '10. ea., 22. dia'
+  },
+  {
+    id: 91, topic: 't7', type: 'mcq', diff: 'alap',
+    q: 'Melyik évben került sor az első közvetlen európai parlamenti választásokra?',
+    options: ['1979', '1973', '1958', '1986'],
+    answer: 0,
+    exp: '1979-ben tartották az első közvetlen európai parlamenti választásokat.',
+    src: '10. ea., 24. dia / 11. ea., 13. dia'
+  },
+  {
+    id: 92, topic: 't7', type: 'mcq', diff: 'közepes',
+    q: 'Mi volt az 1987-es Egységes Európai Okmány (SEA) legfontosabb célkitűzése?',
+    options: [
+      'Az európai egységes piac 1993. január 1-jéig történő megvalósításának menetrendje',
+      'Az euró készpénz 2002-es bevezetésének rögzítése',
+      'A hárompilléres EU-szerkezet létrehozása',
+      'A Lisszaboni Szerződés előkészítése'
+    ],
+    answer: 0,
+    exp: 'Az SEA (1987) tűzte ki az egységes piac 1993. január 1-jéig történő megvalósítását.',
+    src: '10. ea., 26. dia'
+  },
+  {
+    id: 93, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik három pillérből állt az EU a Maastrichti Szerződés (1993) létrehozásakor?',
+    options: [
+      '1. Európai Közösségek (közös döntéshozatal), 2. Közös kül- és biztonságpolitika (kormányközi), 3. Rendőrségi és igazságügyi együttműködés büntetőügyekben (kormányközi)',
+      '1. Vámunió, 2. Monetáris unió, 3. Politikai unió',
+      '1. Európai Parlament, 2. Bizottság, 3. Tanács',
+      '1. Belső piac, 2. Schengen, 3. NATO-együttműködés'
+    ],
+    answer: 0,
+    exp: 'Maastricht létrehozta a 3 pillért, amelyet később a Lisszaboni Szerződés (2009. dec. 1.) szüntetett meg (EUSZ + EUMSZ).',
+    src: '10. ea., 28. dia'
+  },
+  {
+    id: 94, topic: 't7', type: 'mcq', diff: 'közepes',
+    q: 'Hány új ország csatlakozott az EU-hoz a 2004-es, 2007-es és 2013-as bővítések során (sorrendben)?',
+    options: ['10, majd 2, majd 1', '12, majd 2, majd 1', '10, majd 3, majd 1', '8, majd 2, majd 2'],
+    answer: 0,
+    exp: '2004: +10 ország (legnagyobb bővítés); 2007: +2 ország; 2013: +1 ország.',
+    src: '10. ea., 30. dia'
+  },
+  {
+    id: 95, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik két új, állandó jellegű intézményi pozíciót vette át a Lisszaboni Szerződés (2009. dec. 1.) az elbukott Alkotmányos Szerződésből?',
+    options: [
+      'Az Európai Tanács állandó elnöke és a külügyi és biztonságpolitikai főképviselő',
+      'Az EKB elnöke és az Európai Ombudsman',
+      'Az Európai Parlament elnöke és a Számvevőszék elnöke',
+      'A Bizottság alelnöke és az Eurocsoport vezetője'
+    ],
+    answer: 0,
+    exp: 'A 31. dia kifejezetten ezt a két átvitt újítást emeli ki a Lisszaboni Szerződésből.',
+    src: '10. ea., 31. dia'
+  },
+  {
+    id: 96, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Kik töltik be a 2024-től kezdődő ciklusban az EU három kulcsintézményének elnöki posztját?',
+    options: [
+      'EP: Roberta Metsola; Európai Tanács: António Costa; Bizottság: Ursula von der Leyen',
+      'EP: Antonio Tajani; Európai Tanács: Charles Michel; Bizottság: Ursula von der Leyen',
+      'EP: David-Maria Sassoli; Európai Tanács: António Costa; Bizottság: Jean-Claude Juncker',
+      'EP: Roberta Metsola; Európai Tanács: Donald Tusk; Bizottság: Christine Lagarde'
+    ],
+    answer: 0,
+    exp: '2024-től: EP = Roberta Metsola; Európai Tanács = António Costa; Európai Bizottság = Ursula von der Leyen.',
+    src: '10. ea., 34. dia'
+  },
+  {
+    id: 97, topic: 't7', type: 'tf', diff: 'közepes',
+    q: 'Az euró készpénz 2002. január 1-jén vált hivatalos fizetőeszközzé.',
+    options: ['Igaz', 'Hamis'],
+    answer: 0,
+    exp: 'Igaz! A 29. és 37. dia is rögzíti: 2002. január 1. – az euró mint fizetőeszköz.',
+    src: '10. ea., 29., 37. dia'
+  },
+  {
+    id: 98, topic: 't7', type: 'mcq', diff: 'közepes',
+    q: 'Mikor történt az első bővülés és az első mediterrán bővítés?',
+    options: ['1973 és 1981 (majd 1986)', '1968 és 1979', '1975 és 1987', '1973 és 1995'],
+    answer: 0,
+    exp: '3. lépés: 1973 első bővülés; 5. lépés: 1981 (1986) mediterrán bővítés.',
+    src: '10. ea., 23., 25. dia'
+  },
+  {
+    id: 99, topic: 't7', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik 1984-es történelmi gesztus szimbolizálta a német–francia megbékélést a 10. előadásban?',
+    options: [
+      'Helmut Kohl kancellár és François Mitterrand elnök kézen fogva Verdunban (Douaumont)',
+      'Konrad Adenauer és Robert Schuman találkozója Párizsban',
+      'Angela Merkel és Emmanuel Macron aláírása Aachenben',
+      'Charles de Gaulle látogatása Bonnban'
+    ],
+    answer: 0,
+    exp: 'Mitterrand és Kohl 1984-ben Verdunban (Douaumont-skanzen) álltak kézen fogva.',
+    src: '10. ea., 8. dia'
+  },
+
+  // ======================== 11. POLITIKAALKOTÁS & EU INTÉZMÉNYEK ========================
+  {
+    id: 100, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Melyik három alapelv határozza meg az EU hatáskörgyakorlását?',
+    options: [
+      'Hatáskör-átruházás elve, szubszidiaritás elve, arányosság elve',
+      'Szolidaritás elve, egyhangúság elve, többségi elv',
+      'Kölcsönösség elve, önállóság elve, nyitottság elve',
+      'Egyenrangúság elve, semlegesség elve, szupranacionalitás elve'
+    ],
+    answer: 0,
+    exp: 'A három alapelv szó szerint a 2. dián: hatáskör-átruházás, szubszidiaritás, arányosság.',
+    src: '11. ea., 2. dia'
+  },
+  {
+    id: 101, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik terület tartozik az EU KIZÁRÓLAGOS hatáskörébe?',
+    options: [
+      'A vámunió, a belső piaci versenyszabályok és a közös kereskedelempolitika',
+      'A környezetvédelem, a fogyasztóvédelem és a mezőgazdaság',
+      'A kultúra, az idegenforgalom és az oktatás',
+      'Az energiaügy, a közlekedés és a kohéziós politika'
+    ],
+    answer: 0,
+    exp: 'Kizárólagos: vámunió, versenyszabályok, monetáris politika (euróövezet), tengeri biológiai erőforrások megőrzése, közös kereskedelempolitika.',
+    src: '11. ea., 3., 7. dia'
+  },
+  {
+    id: 102, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik terület tartozik az ÖSSZEHANGOLÓ (támogató) hatáskörök közé?',
+    options: [
+      'Kultúra, idegenforgalom, oktatás, sport és polgári védelem',
+      'Belső piac, környezetvédelem és közlekedés',
+      'Monetáris politika az euróövezetben és vámunió',
+      'Közös kül- és biztonságpolitika (speciális terület)'
+    ],
+    answer: 0,
+    exp: 'Összehangoló: emberi egészség védelme, ipar, kultúra, idegenforgalom, oktatás/szakképzés/ifjúság/sport, polgári védelem, igazgatási együttműködés.',
+    src: '11. ea., 5., 7. dia'
+  },
+  {
+    id: 103, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik mezőgazdasági/halászati kivétel tartozik KIZÁRÓLAGOS uniós hatáskörbe (nem megosztottba)?',
+    options: [
+      'A tengeri biológiai erőforrások megőrzése a közös halászati politika keretében',
+      'A gabonatermesztés állami támogatása',
+      'A borászati termelés szabályozása',
+      'A vidékfejlesztési pályázatok kiírása'
+    ],
+    answer: 0,
+    exp: 'A mezőgazdaság és halászat általában megosztott hatáskör, KIVÉVE a tengeri biológiai erőforrások megőrzését, ami kizárólagos.',
+    src: '11. ea., 3–4., 7. dia'
+  },
+  {
+    id: 104, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Mit jelent az EU jogában az „elsődleges” és a „másodlagos” jog?',
+    options: [
+      'Elsődleges = szerződések; Másodlagos = rendeletek, irányelvek, ajánlások',
+      'Elsődleges = a Parlament döntései; Másodlagos = a Bizottság javaslatai',
+      'Elsődleges = nemzeti alkotmányok; Másodlagos = uniós szerződések',
+      'Elsődleges = irányelvek; Másodlagos = bírósági ítéletek'
+    ],
+    answer: 0,
+    exp: 'Elsődleges jog = szerződések. Másodlagos jog = rendeletek, irányelvek, ajánlások.',
+    src: '11. ea., 11. dia'
+  },
+  {
+    id: 105, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Hány képviselője van az Európai Parlamentnek (2024-től), és hány évre választják őket?',
+    options: ['720 képviselő, 5 évre', '751 képviselő, 4 évre', '705 képviselő, 5 évre', '680 képviselő, 2,5 évre'],
+    answer: 0,
+    exp: '720 európai parlamenti képviselő, akiket 5 évre választanak közvetlenül. (Az EP elnökének megbízatása 2,5 évre szól.)',
+    src: '11. ea., 13. dia'
+  },
+  {
+    id: 106, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Hogyan oszlik meg az Európai Parlament munkája a három székhelye között?',
+    options: [
+      'Strasbourg: plenáris ülések; Brüsszel: egyéb ülések; Luxembourg: Főtitkárság (napi adminisztratív ügyek)',
+      'Brüsszel: plenáris ülések; Strasbourg: Főtitkárság; Luxembourg: bizottsági ülések',
+      'Luxembourg: plenáris ülések; Brüsszel: bírósági ülések; Strasbourg: költségvetés',
+      'Mindhárom városban évente rotálva tartják a plenáris üléseket'
+    ],
+    answer: 0,
+    exp: 'Strasbourg = plenáris ülések, Brüsszel = egyéb ülések, Luxembourg = Főtitkárság.',
+    src: '11. ea., 13., 19. dia'
+  },
+  {
+    id: 107, topic: 't8', type: 'tf', diff: 'közepes',
+    q: 'Az Európai Tanács rendszeresen jogalkotási feladatokat lát el, és elfogadja az uniós rendeleteket.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Az Európai Tanács meghatározza az általános politikai irányvonalat és prioritásokat, de JOGALKOTÁSSAL NEM foglalkozik!',
+    src: '11. ea., 32. dia'
+  },
+  {
+    id: 108, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Mit jelent a minősített többségi szavazás (QMV) „kettős többségi szabálya” az EU Tanácsában?',
+    options: [
+      'A tagállamok legalább 55%-a, amelyek az EU népességének legalább 65%-át képviselik',
+      'A tagállamok legalább 65%-a, amelyek az EU népességének legalább 55%-át képviselik',
+      'A tagállamok 2/3-a és az EP képviselőinek 50%-a',
+      'Az összes tagállam 75%-a és az Európai Bizottság jóváhagyása'
+    ],
+    answer: 0,
+    exp: 'QMV kettős többség = legalább a tagállamok 55%-a + legalább az EU népességének 65%-a.',
+    src: '11. ea., 38–39. dia'
+  },
+  {
+    id: 109, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Melyik EU-intézményt nevezik „a szerződések őrének”?',
+    options: [
+      'Európai Bizottság',
+      'Európai Parlament',
+      'Európai Tanács',
+      'Európai Számvevőszék'
+    ],
+    answer: 0,
+    exp: 'Az Európai Bizottság (27 biztos, székhelye Brüsszel) a politikailag független végrehajtó szerv, a „szerződések őre”.',
+    src: '11. ea., 42. dia'
+  },
+  {
+    id: 110, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Hány főből áll az Európai Unió Bíróságán (EUB) a Bíróság és hány főből a Törvényszék?',
+    options: [
+      'Bíróság: tagállamonként 1 bíró + 11 főtanácsnok; Törvényszék: tagállamonként 2 bíró (54 bíró 2020-tól)',
+      'Bíróság: 15 bíró; Törvényszék: tagállamonként 1 bíró',
+      'Bíróság: 27 bíró + 27 főtanácsnok; Törvényszék: 27 bíró',
+      'Mindkettőben tagállamonként 1 bíró és 1 főtanácsnok ül'
+    ],
+    answer: 0,
+    exp: 'EUB (székhely: Luxembourg, alapítás: 1952): Bíróság = 1 bíró/tagállam + 11 főtanácsnok; Törvényszék = 2 bíró/tagállam (54 bíró).',
+    src: '11. ea., 44. dia'
+  },
+  {
+    id: 111, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Melyik városban van az Európai Központi Bank (EKB) székhelye, és mikor alapították?',
+    options: ['Frankfurt, 1998', 'Luxembourg, 1977', 'Brüsszel, 1992', 'Párizs, 1999'],
+    answer: 0,
+    exp: 'EKB: alapítás 1998, székhely Frankfurt (Németország), fő feladata az euró kezelése és az árstabilitás fenntartása.',
+    src: '11. ea., 45. dia'
+  },
+  {
+    id: 112, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Mikor alakult az Európai Számvevőszék, hol a székhelye, és ki az elnöke a diák alapján?',
+    options: [
+      '1977, Luxembourg, Tony Murphy',
+      '1998, Frankfurt, Christine Lagarde',
+      '1952, Brüsszel, Donald Tusk',
+      '1979, Strasbourg, Roberta Metsola'
+    ],
+    answer: 0,
+    exp: 'Európai Számvevőszék: 1977, Luxembourg, tagállamonként 1 fő, elnök: Tony Murphy (Írország).',
+    src: '11. ea., 46. dia'
+  },
+  {
+    id: 113, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Milyen hosszú az Európai Unió Tanácsában (Miniszterek Tanácsában) a rotációs elnökség időtartama, és hány formációja van?',
+    options: ['6 hónap (trojka rendszerben), 10 különböző formáció', '2,5 év (megújítható), 5 formáció', '1 év, 12 formáció', '5 év, 7 formáció'],
+    answer: 0,
+    exp: 'A Tanácsban minden tagállam 6 hónapig elnököl rotációs alapon (trojka), és 10 különböző tanácsi formáció létezik.',
+    src: '11. ea., 33., 38. dia'
+  },
+  {
+    id: 114, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik kérdés tartozik a Tanácsban az EGYHANGÚ szavazás körébe?',
+    options: [
+      'Adózás, szerződésmódosítás, új ország csatlakozása, új közösségi politika',
+      'Eljárási és adminisztratív ügyek',
+      'A legtöbb belső piaci irányelv elfogadása',
+      'A Parlament napi működési szabályai'
+    ],
+    answer: 0,
+    exp: 'Egyhangúság: érzékeny ügyek (adózás, szerződésmódosítás, bővítés, új közösségi politika). Egyszerű többség: eljárási/adminisztratív ügyek. QMV: leggyakoribb.',
+    src: '11. ea., 38–39. dia'
+  },
+  {
+    id: 115, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'A jogszabályok kb. hány százalékát fogadják el az „együttdöntés” (rendes jogalkotási eljárás) keretében?',
+    options: ['Kb. 95%-át', 'Kb. 50%-át', 'Kb. 25%-át', 'Kb. 70%-át'],
+    answer: 0,
+    exp: 'Az Európai Parlament a rendes jogalkotási eljárással (együttdöntés) a jogszabályok kb. 95%-ának elfogadásában vesz részt.',
+    src: '11. ea., 19. dia'
+  },
+  {
+    id: 116, topic: 't8', type: 'tf', diff: 'alap',
+    q: 'Az „Európa Tanács” ugyanaz az uniós intézmény, mint az „Európai Tanács” vagy az „Európai Unió Tanácsa”.',
+    options: ['Igaz', 'Hamis'],
+    answer: 1,
+    exp: 'Hamis! Ez egy klasszikus vizsgacsapda: az Európa Tanács az Európai Uniótól teljesen FÜGGETLEN nemzetközi szervezet!',
+    src: '11. ea., 36. dia'
+  },
+  {
+    id: 117, topic: 't8', type: 'mcq', diff: 'nehéz',
+    q: 'Melyik három évszám jelöli az Európai Tanács fejlődésének állomásait (informális fórum → hivatalos státusz → hivatalos uniós intézmény)?',
+    options: ['1974 → 1992 → 2009', '1952 → 1962 → 1979', '1958 → 1986 → 2002', '1973 → 1995 → 2004'],
+    answer: 0,
+    exp: 'Európai Tanács: 1974 informális fórum, 1992 hivatalos státusz (Maastricht), 2009 hivatalos uniós intézmény (Lisszabon).',
+    src: '11. ea., 30. dia'
+  },
+  {
+    id: 118, topic: 't8', type: 'mcq', diff: 'közepes',
+    q: 'Melyik NEM szerepel a 11. előadásban felsorolt „Egyéb szervek” között?',
+    options: [
+      'Európai Űrügynökség',
+      'Európai Gazdasági és Szociális Bizottság',
+      'A Régiók Bizottsága',
+      'Európai Beruházási Bank és az európai ombudsman'
+    ],
+    answer: 0,
+    exp: 'Az egyéb szervek a 47. dián: EGSZB, Régiók Bizottsága, Európai Beruházási Bank, európai ombudsman.',
+    src: '11. ea., 47. dia'
+  },
+];
+
+</script>
+  <script>
+    const STORE_KEY = 'vg_eu_kviz_v1';
+
+    let state = {
+      selectedTopics: new Set(TOPICS.map(t => t.id)),
+      mode: 'practice',
+      diff: 'all',
+      type: 'all',
+      count: 30,
+      theme: localStorage.getItem('vg_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+      stats: loadStats(),
+      // Active session
+      session: [],
+      idx: 0,
+      answers: [], // { qObj, chosenDisplayIdx, isCorrect, displayedOptions, correctDisplayIdx }
+      answeredCurrent: false,
+      timerSec: 0,
+      timerHandle: null,
+      reviewWrongOnly: false,
+    };
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { totalAnswered: 0, totalCorrect: 0, masteredIds: [], missedIds: [] };
+    }
+
+    function saveStats() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state.stats)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('vg_theme', state.theme);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getFilteredPool(onlyMissed) {
+      if (onlyMissed) {
+        const missedSet = new Set(state.stats.missedIds);
+        return QUESTIONS.filter(q => missedSet.has(q.id));
+      }
+      return QUESTIONS.filter(q => {
+        if (!state.selectedTopics.has(q.topic)) return false;
+        if (state.diff !== 'all' && q.diff !== state.diff) return false;
+        if (state.type !== 'all' && q.type !== state.type) return false;
+        return true;
+      });
+    }
+
+    function renderHome() {
+      document.getElementById('statAnswered').textContent = state.stats.totalAnswered;
+      const acc = state.stats.totalAnswered ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100) : 0;
+      document.getElementById('statAccuracy').textContent = acc + '%';
+      document.getElementById('statMissed').textContent = state.stats.missedIds.length;
+      document.getElementById('statMastered').textContent = `${state.stats.masteredIds.length}/${QUESTIONS.length}`;
+
+      const missedBtn = document.getElementById('missedBtn');
+      missedBtn.textContent = `Hibásak gyakorlása (${state.stats.missedIds.length})`;
+      missedBtn.disabled = state.stats.missedIds.length === 0;
+
+      const pool = getFilteredPool(false);
+      const targetCount = state.count === 0 ? pool.length : Math.min(state.count, pool.length);
+      const startBtn = document.getElementById('startBtn');
+      startBtn.disabled = pool.length === 0;
+      startBtn.textContent = pool.length === 0 ? 'Nincs találat a szűrőkre' : `Kvíz indítása (${targetCount} kérdés)`;
+
+      // Topics
+      const masteredSet = new Set(state.stats.masteredIds);
+      const list = document.getElementById('topicList');
+      list.innerHTML = '';
+      TOPICS.forEach(t => {
+        const tQs = QUESTIONS.filter(q => q.topic === t.id);
+        const tMastered = tQs.filter(q => masteredSet.has(q.id)).length;
+        const pct = Math.round((tMastered / tQs.length) * 100);
+        const sel = state.selectedTopics.has(t.id);
+        const el = document.createElement('div');
+        el.className = 'topic-item' + (sel ? ' selected' : '');
+        el.onclick = () => {
+          if (state.selectedTopics.has(t.id)) state.selectedTopics.delete(t.id);
+          else state.selectedTopics.add(t.id);
+          renderHome();
+        };
+        el.innerHTML = `
+          <div class="topic-check">${sel ? '✓' : ''}</div>
+          <div class="topic-info">
+            <div class="topic-name">${t.name}</div>
+            <div class="topic-meta">${tQs.length} kérdés · ${tMastered} megoldva (${pct}%)</div>
+            <div class="topic-bar"><div class="topic-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+
+      document.getElementById('toggleAllTopicsBtn').textContent =
+        state.selectedTopics.size === TOPICS.length ? 'Egyik sem' : 'Összes';
+    }
+
+    function toggleAllTopics() {
+      if (state.selectedTopics.size === TOPICS.length) state.selectedTopics.clear();
+      else state.selectedTopics = new Set(TOPICS.map(t => t.id));
+      renderHome();
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById('modePractice').classList.toggle('active', m === 'practice');
+      document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+    }
+
+    function setPillActive(containerId, val) {
+      document.querySelectorAll(`#${containerId} .pill`).forEach(b => {
+        b.classList.toggle('active', b.dataset.val === String(val));
+      });
+    }
+
+    function setDiff(d) { state.diff = d; setPillActive('diffPills', d); renderHome(); }
+    function setType(t) { state.type = t; setPillActive('typePills', t); renderHome(); }
+    function setCount(c) { state.count = c; setPillActive('countPills', c); renderHome(); }
+
+    function resetProgress() {
+      if (!confirm('Biztosan törlöd az összes eddigi eredményedet és a hibásak listáját?')) return;
+      state.stats = { totalAnswered: 0, totalCorrect: 0, masteredIds: [], missedIds: [] };
+      saveStats();
+      renderHome();
+    }
+
+    function prepareQuestion(q) {
+      if (q.type === 'tf') {
+        return { qObj: q, displayedOptions: q.options.slice(), correctDisplayIdx: q.answer };
+      }
+      const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
+      const shuffled = shuffle(indexed);
+      return {
+        qObj: q,
+        displayedOptions: shuffled.map(x => x.text),
+        correctDisplayIdx: shuffled.findIndex(x => x.origIdx === q.answer)
+      };
+    }
+
+    function startQuiz(onlyMissed, customPool) {
+      const pool = customPool || getFilteredPool(onlyMissed);
+      if (!pool.length) return;
+      let picked = shuffle(pool);
+      if (!onlyMissed && !customPool && state.count > 0) {
+        picked = picked.slice(0, state.count);
+      }
+      state.session = picked.map(prepareQuestion);
+      state.idx = 0;
+      state.answers = [];
+      state.answeredCurrent = false;
+
+      clearInterval(state.timerHandle);
+      const timerEl = document.getElementById('quizTimer');
+      if (state.mode === 'exam') {
+        state.timerSec = state.session.length * 45; // 45s / question
+        timerEl.classList.remove('hidden');
+        updateTimerText();
+        state.timerHandle = setInterval(() => {
+          state.timerSec--;
+          updateTimerText();
+          if (state.timerSec <= 0) {
+            clearInterval(state.timerHandle);
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function updateTimerText() {
+      const s = Math.max(0, state.timerSec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      document.getElementById('quizTimer').textContent = `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+    }
+
+    function showView(id) {
+      ['homeView', 'quizView', 'resultView'].forEach(v => {
+        document.getElementById(v).classList.toggle('hidden', v !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      clearInterval(state.timerHandle);
+      showView('homeView');
+      renderHome();
+    }
+
+    function confirmExit() {
+      if (state.answers.length > 0 && !confirm('Biztosan kilépsz a futó kvízből?')) return;
+      goHome();
+    }
+
+    function renderQuestion() {
+      const item = state.session[state.idx];
+      const q = item.qObj;
+      state.answeredCurrent = false;
+
+      document.getElementById('quizCounter').textContent = `${state.idx + 1} / ${state.session.length}`;
+      document.getElementById('progressFill').style.width = `${((state.idx) / state.session.length) * 100}%`;
+
+      const topicObj = TOPICS.find(t => t.id === q.topic);
+      document.getElementById('qBadges').innerHTML = `
+        <span class="badge">${topicObj ? topicObj.short : ''}</span>
+        <span class="badge type">${q.type === 'tf' ? 'Igaz / Hamis' : 'Feleletválasztós'}</span>
+        <span class="badge diff-${q.diff}">${q.diff.charAt(0).toUpperCase() + q.diff.slice(1)}</span>
+      `;
+
+      document.getElementById('qText').textContent = q.q;
+      const optBox = document.getElementById('qOptions');
+      optBox.innerHTML = '';
+      const keys = ['A', 'B', 'C', 'D'];
+      item.displayedOptions.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.onclick = () => chooseOption(i);
+        b.innerHTML = `<span class="opt-key">${keys[i] || i+1}</span><span>${txt}</span>`;
+        optBox.appendChild(b);
+      });
+
+      const expEl = document.getElementById('qExp');
+      expEl.className = 'explanation hidden';
+      expEl.innerHTML = '';
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = state.idx === state.session.length - 1 ? 'Eredmények megtekintése →' : 'Következő kérdés →';
+    }
+
+    function chooseOption(displayIdx) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const item = state.session[state.idx];
+      const q = item.qObj;
+      const isCorrect = displayIdx === item.correctDisplayIdx;
+
+      state.answers.push({
+        qObj: q,
+        chosenDisplayIdx: displayIdx,
+        isCorrect,
+        displayedOptions: item.displayedOptions,
+        correctDisplayIdx: item.correctDisplayIdx
+      });
+
+      // Update persistent stats
+      state.stats.totalAnswered++;
+      if (isCorrect) {
+        state.stats.totalCorrect++;
+        if (!state.stats.masteredIds.includes(q.id)) state.stats.masteredIds.push(q.id);
+        state.stats.missedIds = state.stats.missedIds.filter(id => id !== q.id);
+      } else {
+        if (!state.stats.missedIds.includes(q.id)) state.stats.missedIds.push(q.id);
+      }
+      saveStats();
+
+      const btns = document.querySelectorAll('#qOptions .opt-btn');
+      btns.forEach(b => b.disabled = true);
+
+      if (state.mode === 'exam') {
+        btns[displayIdx].classList.add('selected');
+        setTimeout(() => nextQuestion(), 220);
+        return;
+      }
+
+      // Practice mode: instant feedback
+      btns[item.correctDisplayIdx].classList.add('correct');
+      if (!isCorrect) btns[displayIdx].classList.add('wrong');
+
+      const expEl = document.getElementById('qExp');
+      expEl.className = 'explanation ' + (isCorrect ? 'is-correct' : 'is-wrong');
+      expEl.innerHTML = `
+        <strong>${isCorrect ? '✓ Helyes!' : '✗ Sajnos nem jó.'}</strong> ${q.exp}
+        <br><span class="src">Forrás: ${q.src}</span>
+      `;
+
+      document.getElementById('nextBtn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (state.idx + 1 < state.session.length) {
+        state.idx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function getGrade(pct) {
+      if (pct >= 89) return { n: 5, label: 'Jeles (5)' };
+      if (pct >= 77) return { n: 4, label: 'Jó (4)' };
+      if (pct >= 64) return { n: 3, label: 'Közepes (3)' };
+      if (pct >= 51) return { n: 2, label: 'Elégséges (2)' };
+      return { n: 1, label: 'Elégtelen (1)' };
+    }
+
+    function finishQuiz() {
+      clearInterval(state.timerHandle);
+      const total = state.answers.length;
+      const correct = state.answers.filter(a => a.isCorrect).length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const grade = getGrade(pct);
+
+      document.getElementById('resPercent').textContent = pct + '%';
+      document.getElementById('resFraction').textContent = `${correct} / ${total} helyes válasz`;
+      const gEl = document.getElementById('resGrade');
+      gEl.className = `grade-pill grade-${grade.n}`;
+      gEl.textContent = grade.label;
+
+      const wrongCount = total - correct;
+      const retryBtn = document.getElementById('retryWrongBtn');
+      retryBtn.disabled = wrongCount === 0;
+      retryBtn.textContent = wrongCount ? `Hibásak újra (${wrongCount})` : 'Hibátlan! 🎉';
+
+      // Topic breakdown
+      const bd = document.getElementById('topicBreakdown');
+      bd.innerHTML = '';
+      TOPICS.forEach(t => {
+        const tAns = state.answers.filter(a => a.qObj.topic === t.id);
+        if (!tAns.length) return;
+        const tOk = tAns.filter(a => a.isCorrect).length;
+        const tPct = Math.round((tOk / tAns.length) * 100);
+        const row = document.createElement('div');
+        row.style.marginBottom = '10px';
+        row.innerHTML = `
+          <div class="flex-between" style="margin-bottom:4px; font-size:13px;">
+            <strong>${t.name}</strong>
+            <span class="${tPct >= 64 ? 'text-ok' : 'text-bad'}">${tOk}/${tAns.length} (${tPct}%)</span>
+          </div>
+          <div class="topic-bar"><div class="topic-bar-fill" style="width:${tPct}%; background:${tPct >= 64 ? 'var(--success)' : 'var(--danger)'}"></div></div>
+        `;
+        bd.appendChild(row);
+      });
+
+      state.reviewWrongOnly = false;
+      renderReview();
+      showView('resultView');
+    }
+
+    function toggleWrongOnlyReview() {
+      state.reviewWrongOnly = !state.reviewWrongOnly;
+      renderReview();
+    }
+
+    function renderReview() {
+      const btn = document.getElementById('reviewFilterBtn');
+      btn.textContent = state.reviewWrongOnly ? 'Összes kérdés' : 'Csak a hibásak';
+
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+      const arr = state.reviewWrongOnly ? state.answers.filter(a => !a.isCorrect) : state.answers;
+      if (!arr.length) {
+        list.innerHTML = '<p class="text-muted" style="font-size:14px;">Nincs megjeleníthető hibás válasz!</p>';
+        return;
+      }
+      arr.forEach((a, i) => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-q">${i + 1}. ${a.qObj.q}</div>
+          <div class="review-a">Te válaszod: <span class="${a.isCorrect ? 'text-ok' : 'text-bad'}">${a.displayedOptions[a.chosenDisplayIdx]}</span></div>
+          ${a.isCorrect ? '' : `<div class="review-a">Helyes válasz: <span class="text-ok">${a.displayedOptions[a.correctDisplayIdx]}</span></div>`}
+          <div class="review-a text-muted">${a.qObj.exp} <strong>(${a.qObj.src})</strong></div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function retrySessionWrong() {
+      const wrongs = state.answers.filter(a => !a.isCorrect).map(a => a.qObj);
+      if (!wrongs.length) return;
+      startQuiz(false, wrongs);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('quizView').classList.contains('hidden')) return;
+      if (['1','2','3','4'].includes(e.key) && !state.answeredCurrent) {
+        const idx = parseInt(e.key, 10) - 1;
+        const btns = document.querySelectorAll('#qOptions .opt-btn');
+        if (btns[idx]) chooseOption(idx);
+      } else if ((e.key === 'Enter' || e.key === ' ') && state.answeredCurrent && state.mode === 'practice') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    applyTheme();
+    renderHome();
+  </script>
+</body>
+</html>
