@@ -512,6 +512,199 @@
     .link-btn { background: none; border: none; color: var(--primary); font-weight: 600; font-size: 13px; cursor: pointer; padding: 0; }
     .flex-between { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .timer-pill { font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 700; }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .main-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .main-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Essay View */
+    .essay-hero {
+      background: linear-gradient(135deg, rgba(37,99,235,0.10), rgba(14,165,233,0.08));
+      border-color: rgba(37,99,235,0.28);
+    }
+
+    .essay-hero h2 { margin: 0 0 6px; font-size: 19px; }
+    .essay-hero p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+    .svg-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px 6px;
+      margin: 12px 0;
+    }
+
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      height: 6px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .kpi-box strong { display: block; font-size: 15px; margin-bottom: 2px; }
+
+    .rule-callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border-left: 4px solid var(--danger);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .recipe-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .recipe-list li { margin-bottom: 7px; }
+
+    details.acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary::after {
+      content: '▾';
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    details.acc[open] summary::after { transform: rotate(180deg); }
+    details.acc[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-2); }
+
+    .acc-body { padding: 14px 16px; font-size: 14px; line-height: 1.55; }
+    .acc-body h4 { margin: 12px 0 6px; font-size: 14px; }
+    .acc-body h4:first-child { margin-top: 0; }
+    .acc-body ul { margin: 4px 0 8px; padding-left: 18px; }
+    .acc-body li { margin-bottom: 5px; }
+
+    .pc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 560px) {
+      .pc-grid { grid-template-columns: 1fr; }
+    }
+
+    .pc-box {
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+    }
+
+    .pc-pro { background: var(--success-soft); border: 1px solid rgba(22,163,74,0.25); }
+    .pc-con { background: var(--danger-soft); border: 1px solid rgba(220,38,38,0.25); }
+    .pc-box strong { display: block; margin-bottom: 5px; font-size: 13px; }
+    .pc-box ul { margin: 0; padding-left: 16px; }
+    .pc-box li { margin-bottom: 4px; }
+
+    .sample-essay {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13.8px;
+      line-height: 1.65;
+    }
+
+    .sample-essay p { margin: 0 0 10px; }
+    .sample-essay p:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -527,6 +720,11 @@
       <div style="display:flex; gap:8px;">
         <button class="icon-btn" id="themeToggle" title="Sötét / világos mód" onclick="toggleTheme()">🌙</button>
       </div>
+    </div>
+
+    <div class="main-tabs" id="mainTabs">
+      <button class="main-tab active" id="tabQuizBtn" onclick="openTab('quiz')">🧠 Kvíz (220)</button>
+      <button class="main-tab" id="tabEssayBtn" onclick="openTab('essay')">✍️ Esszé &amp; Ábra</button>
     </div>
 
     <!-- HOME VIEW -->
@@ -609,6 +807,217 @@
         Az eredményeid a böngészőben automatikusan mentődnek.
         <button class="link-btn" onclick="resetProgress()">Adatok törlése</button>
       </div>
+    </div>
+
+    <!-- ESSAY VIEW -->
+    <div id="essayView" class="hidden">
+      <div class="card essay-hero">
+        <h2>Esszé-felkészítő &amp; Interaktív Ábra</h2>
+        <p>A vizsga 2. részéhez (táblakép + jegyzet + 1–11. előadás alapján). Húzd a csúszkát az ábrán, hogy lásd, mi történik vám bevezetésekor vagy EU-kilépéskor!</p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📊 Fix vizsgaábra: Szabadkereskedelem vs. Vám</div>
+        <div class="slider-row">
+          <span>Vám (t):</span>
+          <input type="range" id="tariffSlider" min="0" max="20" step="1" value="12" oninput="updateTariffChart(this.value)" />
+          <span id="tariffVal" style="min-width:44px; text-align:right;">t = 12</span>
+        </div>
+
+        <div class="svg-wrap">
+          <svg id="tariffSvg" viewBox="0 0 360 230" aria-label="Szabadkereskedelem és vám jóléti ábra">
+            <!-- Axes -->
+            <line x1="42" y1="196" x2="342" y2="196" stroke="currentColor" stroke-width="1.6" opacity="0.65" />
+            <line x1="42" y1="196" x2="42" y2="18" stroke="currentColor" stroke-width="1.6" opacity="0.65" />
+            <text x="336" y="214" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">Mennyiség (Q)</text>
+            <text x="14" y="26" font-size="11" fill="currentColor" opacity="0.7">Ár (P)</text>
+
+            <!-- Dynamic shaded areas -->
+            <polygon id="areaPS" fill="#22c55e" fill-opacity="0.30" />
+            <rect id="areaRev" fill="#3b82f6" fill-opacity="0.30" />
+            <polygon id="areaDWL1" fill="#ef4444" fill-opacity="0.40" />
+            <polygon id="areaDWL2" fill="#ef4444" fill-opacity="0.40" />
+
+            <!-- Supply & Demand -->
+            <line x1="42" y1="176" x2="310" y2="26" stroke="#16a34a" stroke-width="2.5" />
+            <text x="304" y="22" font-size="11" font-weight="700" fill="#16a34a">S (kínálat)</text>
+
+            <line x1="60" y1="26" x2="328" y2="176" stroke="#2563eb" stroke-width="2.5" />
+            <text x="308" y="188" font-size="11" font-weight="700" fill="#2563eb">D (kereslet)</text>
+
+            <!-- World price Pw -->
+            <line id="linePw" x1="42" y1="140" x2="332" y2="140" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.75" />
+            <text x="37" y="144" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">Pᵥ</text>
+
+            <!-- Tariff price Pw + t -->
+            <line id="linePt" x1="42" y1="108" x2="332" y2="108" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3" />
+            <text id="labelPt" x="37" y="112" font-size="10.5" font-weight="700" fill="#ef4444" text-anchor="end">Pᵥ+t</text>
+
+            <!-- Vertical guide lines -->
+            <line id="vQs0" stroke="currentColor" stroke-width="1" stroke-dasharray="2,3" opacity="0.45" />
+            <line id="vQs1" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,3" opacity="0.6" />
+            <line id="vQd1" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,3" opacity="0.6" />
+            <line id="vQd0" stroke="currentColor" stroke-width="1" stroke-dasharray="2,3" opacity="0.45" />
+
+            <!-- Dots -->
+            <circle id="dotQs1" r="3.2" fill="#16a34a" />
+            <circle id="dotQd1" r="3.2" fill="#2563eb" />
+          </svg>
+        </div>
+
+        <div class="legend-row">
+          <span><span class="legend-dot" style="background:rgba(34,197,94,0.65);"></span>Termelői többlet (+)</span>
+          <span><span class="legend-dot" style="background:rgba(59,130,246,0.65);"></span>Vámbevétel (+)</span>
+          <span><span class="legend-dot" style="background:rgba(239,68,68,0.75);"></span>Holtteher-veszteség (−)</span>
+        </div>
+
+        <div class="kpi-grid" id="tariffKpis">
+          <div class="kpi-box"><strong id="kpiCS" class="text-bad">−0</strong>Fogyasztói többlet változása</div>
+          <div class="kpi-box"><strong id="kpiGain" class="text-ok">+0</strong>Termelői többlet + vámbevétel</div>
+          <div class="kpi-box"><strong id="kpiDWL" class="text-bad">−0</strong>Nettó jóléti (holtteher-) veszteség</div>
+        </div>
+
+        <div class="rule-callout" id="tariffSummary">
+          <strong>Vizsgamondat:</strong> Vám bevezetésekor (vagy EU-kilépéskor) a belföldi ár emelkedik, az import csökken. A fogyasztói többlet csökkenése <strong>mindig nagyobb</strong>, mint a termelői többlet növekedése és az állami vámbevétel együtt – ezért <strong>nettó jóléti (holtteher-) veszteség</strong> keletkezik!
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">🧭 Univerzális 6-lépéses esszé-recept (max. pontért)</div>
+        <ol class="recipe-list">
+          <li><strong>Bevezetés &amp; árnyalt állásfoglalás:</strong> Definiáld a fő fogalmat, és írd le: <em>„A kérdés nem fekete-fehér: egyes csoportok rövid távon nyerhetnek, de össztársadalmi szinten…”</em></li>
+          <li><strong>Ábra és kapott adatok beépítése:</strong> Mindig hivatkozz konkrétan a feladatlapon lévő számokra és az ábrára (fogyasztói/termelői többlet, vámbevétel, holtteher-veszteség).</li>
+          <li><strong>Érvek mellette (pro):</strong> Használd a diák szavait (méretgazdaságosság, verseny, FDI, GDP/fő, piacméret, komparatív előny, szolidaritás).</li>
+          <li><strong>Érvek ellene (kontra):</strong> Szuverenitás, költségvetési befizetés, nem hatékony politikák (pl. CAP), kiskorú iparág, nemzetbiztonság, bevándorlás.</li>
+          <li><strong>Nyertesek vs. vesztesek:</strong> Különítsd el, <em>kinek</em> jó és <em>kinek</em> rossz (védett hazai termelők ↔ széles fogyasztói tömeg).</li>
+          <li><strong>Rövid konklúzió:</strong> Egy világos lezárás, amely visszautal a nyitó állásfoglalásodra.</li>
+        </ol>
+      </div>
+
+      <details class="acc" open>
+        <summary>A) EU-kilépés / bentmaradás (UK, Mo., Görögo., Spanyolo.)</summary>
+        <div class="acc-body">
+          <div class="pc-grid">
+            <div class="pc-box pc-con">
+              <strong>Érvek a kilépés / szuverenitás mellett</strong>
+              <ul>
+                <li>Költségvetési befizetések megszűnése (nettó befizetőknél, pl. UK)</li>
+                <li>Önálló kereskedelempolitika (más FTA-k EU-n kívüli partnerekkel)</li>
+                <li>Kisebb bürokratikus kontroll, kevesebb kötelező EU-szabály</li>
+                <li>Nem hatékony közös politikák elhagyása (pl. CAP)</li>
+                <li>Bevándorlás és megszorító nyomás feletti saját kontroll</li>
+              </ul>
+            </div>
+            <div class="pc-box pc-pro">
+              <strong>Érvek a bentmaradás mellett (9. ea., 18. dia)</strong>
+              <ul>
+                <li>Egységes piac (~446 millió fogyasztó) → magasabb GDP/fő, munkahelyek</li>
+                <li>FDI-beáramlás, méretgazdaságosság, technológiatranszfer</li>
+                <li>Tőke és munkaerő szabad áramlása</li>
+                <li>A befizetés a GDP csak kis %-a; nettó haszonélvezők nagy kohéziós forrásokat kapnak</li>
+                <li>Kilépés = vámok és akadályok visszatérése → ábra szerinti <strong>holtteher-veszteség</strong></li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-muted" style="margin:6px 0 0; font-size:13px;"><strong>Országspecifikus tipp:</strong> Az <em>Egyesült Királyság</em> nettó befizető és globális pénzügyi központ (London) volt, de így is elvesztette a súrlódásmentes hozzáférést az egységes piachoz. <em>Magyarország, Görögország és Spanyolország</em> esetében az erős értéklánc-integráció és a jelentős uniós támogatások miatt a kilépés nettó jóléti vesztesége még nagyobb lenne.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>B) EU-csatlakozás (Ukrajna, Szerbia – mi lenne ha?)</summary>
+        <div class="acc-body">
+          <div class="pc-grid">
+            <div class="pc-box pc-pro">
+              <strong>Előnyök (csatlakozó + EU)</strong>
+              <ul>
+                <li>Hozzáférés az egységes piachoz, FDI ↑, technológiatranszfer</li>
+                <li>Kohéziós és strukturális alapok, infrastruktúra-fejlesztés (szolidaritás)</li>
+                <li>Jogállamiság, demokratikus stabilitás, külső biztonság</li>
+                <li>EU-nak: nagyobb piacméret, új munkaerő, geopolitikai stabilitás, komparatív előnyök</li>
+              </ul>
+            </div>
+            <div class="pc-box pc-con">
+              <strong>Kockázatok / költségek</strong>
+              <ul>
+                <li>Óriási költségvetési teher (források újraelosztása → jelenlegi haszonélvezők kevesebbet kapnak!)</li>
+                <li>CAP-feszültségek (pl. ukrán mezőgazdasági export versenye)</li>
+                <li>Agyelszívás / elvándorlás a csatlakozóból</li>
+                <li>Aszimmetrikus kölcsönös függés, integrációérettség, <em>bővítés vs. mélyítés</em> dilemma</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>C) Szabadkereskedelem vs. Protekcionizmus &amp; vámok</summary>
+        <div class="acc-body">
+          <h4>1. Gazdaságon kívüli érvek (mikor áldozható fel jólét):</h4>
+          <ul>
+            <li>Nemzetbiztonság (pl. félvezetőipar, hadiipar)</li>
+            <li>Kulturális hagyományok (pl. francia film- és TV-kvóták)</li>
+            <li>Környezeti feltételek megóvása</li>
+          </ul>
+          <h4>2. Megalapozatlan érvek a vámok mellett:</h4>
+          <ul>
+            <li>Merkantilizmus (kereskedelmi többlet önmagában nem egyenlő jóléttel)</li>
+            <li>Érdekcsoport-elmélet (kevés termelő sokat nyer ↔ sok fogyasztó fejenként kicsit veszít)</li>
+            <li>Olcsó külföldi munka versenye (komparatív előny figyelmen kívül hagyása)</li>
+            <li>Megtorló vámok (blöff, kereskedelmi háború kockázata)</li>
+          </ul>
+          <h4>3. Potenciálisan megalapozott érvek (9. ea., 21. dia):</h4>
+          <ul>
+            <li><strong>Optimális vám</strong> (cserearány javítása – <em>csak nagy országoknál!</em>)</li>
+            <li><strong>Kiskorú iparág érv</strong> (átmeneti védelem, gondos mérlegelés kell)</li>
+            <li><strong>Munkanélküliség</strong> (kockázat: <em>beggar thy neighbour</em>, infláció, hatékonyságromlás)</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>D) Miért van szükség az EU-ra? (Fontaine 6 pillére)</summary>
+        <div class="acc-body">
+          <ul>
+            <li><strong>1. Béke:</strong> ESzAK → háborúk helyett gazdasági összefonódás, jogállamiság, demokrácia.</li>
+            <li><strong>2. Európa egyesítése:</strong> Berlini fal leomlása, KKE-bővítések (ellenpont: Brexit).</li>
+            <li><strong>3. Biztonság:</strong> külső (Krím 2014, Ukrajna 2022, terrorizmus) és belső (Europol, Eurojust).</li>
+            <li><strong>4. Gazdasági és társadalmi szolidaritás:</strong> egységes piac, 2008-as és COVID-19 válságkezelés, EBB.</li>
+            <li><strong>5. Azonosságtudat és sokféleség:</strong> <em>„Egyesülve a sokféleségben”</em>, kritikus tömeg (pl. WTO).</li>
+            <li><strong>6. Értékek:</strong> 2000 Nizza – Európai Unió Alapjogi Chartája, humanisztikus társadalmi modell.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>E) Világgazdasági témák (Népesedés &amp; Nyersanyagátok)</summary>
+        <div class="acc-body">
+          <h4>Népesedés &amp; migráció (5. ea.)</h4>
+          <ul>
+            <li><strong>Malthus</strong> (exponenciális népesség vs. lineáris élelem; preventív vs. pozitív fékek) → megcáfolta az ipari forradalom → <strong>Római Klub / neomalthus</strong> (1972, A növekedés határai).</li>
+            <li><strong>Demográfiai átmenet (DÁE):</strong> 4 szakasz + kritika (gyorsabb halálozáscsökkenés nem nyugati országokban).</li>
+            <li><strong>Migráció:</strong> push vs. pull tényezők, bérkiegyenlítődés, elöregedő Európa + baby boom (1946–64) TB-terhei.</li>
+          </ul>
+          <h4>Nyersanyagok, energia &amp; nyersanyagátok (6–8. ea.)</h4>
+          <ul>
+            <li><strong>Erőforrás vs. készlet vs. reménybeli készlet</strong>, valamint <strong>közlegelő tragédiája</strong> (Garrett Hardin).</li>
+            <li><strong>Nyersanyagátok csatornái:</strong> makroökonómiai (<em>holland kór</em>, volatilis árak) + politikai gazdaságtani (<em>járadékvadászat</em>, korrupció, polgárháború) → <strong>döntő: az intézmények minősége!</strong></li>
+            <li><strong>Energiakoncentráció:</strong> kőolaj 2/3-a Közel-Kelet, földgáz 40% Oroszo.+Közép-Ázsia, 34% Közel-Kelet; fejlődők = 80% lakosság / 30% energia.</li>
+            <li><strong>Fenntartható fejlődés</strong> (Brundtland-definíció), növekedésorientációtól az egyensúlyorientációig.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>📝 Kész mintaesszé: Egyesült Királyság kilépése (tábláról!)</summary>
+        <div class="acc-body">
+          <div class="sample-essay">
+            <p><strong>Bevezetés:</strong> Az Egyesült Királyság EU-ból való kilépése (Brexit) közgazdasági és integrációelméleti szempontból sem ítélhető meg fekete-fehéren. Részben egyetértek azzal, hogy bizonyos területeken nyert nagyobb nemzeti mozgásteret, ugyanakkor a gazdasági integráció és a szabadkereskedelem jóléti ábrája alapján össztársadalmi szinten jelentős jóléti veszteségeket szenvedett el.</p>
+            <p><strong>A kilépés melletti érvek:</strong> A tagság egyik fő hátránya a költségvetési befizetési kötelezettség, valamint az, hogy bizonyos területeken kötelező az uniós szabályok követése (erős bürokratikus kontroll). Nettó befizetőként és a világ egyik pénzügyi központjaként (London) az Egyesült Királyság visszakapta az önálló kereskedelempolitika és a bevándorlás-szabályozás jogát, kilépett a sokak által nem hatékonynak tartott közös politikákból (pl. CAP), és EU-n kívüli partnerekkel köthet szabadkereskedelmi megállapodásokat (FTA).</p>
+            <p><strong>A kilépés elleni érvek és az ábra tanulsága:</strong> Az EU egységes piaca (~446 millió fogyasztó) a szabadkereskedelem révén magasabb hatékonyságot, méretgazdaságosságot, erősebb versenyt, nagyobb választékot és alacsonyabb árakat biztosít. A kereslet–kínálat jóléti ábráján látható, hogy a vámok és a nem vámjellegű akadályok visszatérése megemeli a belföldi árat (Pᵥ → Pᵥ+t) és csökkenti az importot. Bár a hazai termelői többlet nő, és állami vámbevétel is keletkezik, a <strong>fogyasztói többlet csökkenése meghaladja</strong> ezek összegét – így két <strong>holtteher-veszteség háromszög</strong> (termelési és fogyasztási torzulás) jelenik meg, vagyis nettó jóléti veszteség keletkezik. Emellett csökkenhet a külföldi működőtőke-beáramlás (FDI) és a GDP/fő növekedési üteme is.</p>
+            <p><strong>Összegzés:</strong> Összességében tehát az Egyesült Királyság politikai és szabályozási <em>autonómiát</em> nyert, és egyes védett hazai termelői csoportok rövid távon profitálhatnak, de a fogyasztók és az összgazdaság számára a kilépés hosszú távon nettó gazdasági veszteséget jelent.</p>
+          </div>
+        </div>
+      </details>
     </div>
 
     <!-- QUIZ VIEW -->
@@ -3396,10 +3805,109 @@ const QUESTIONS = [
     }
 
     function showView(id) {
-      ['homeView', 'quizView', 'resultView'].forEach(v => {
+      ['homeView', 'quizView', 'resultView', 'essayView'].forEach(v => {
         document.getElementById(v).classList.toggle('hidden', v !== id);
       });
+      const showTabs = (id === 'homeView' || id === 'essayView');
+      document.getElementById('mainTabs').classList.toggle('hidden', !showTabs);
+      document.getElementById('tabQuizBtn').classList.toggle('active', id === 'homeView');
+      document.getElementById('tabEssayBtn').classList.toggle('active', id === 'essayView');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTab(tab) {
+      clearInterval(state.timerHandle);
+      if (tab === 'essay') {
+        showView('essayView');
+        updateTariffChart(document.getElementById('tariffSlider').value);
+      } else {
+        showView('homeView');
+        renderHome();
+      }
+    }
+
+    // Interactive Supply/Demand Tariff Welfare Diagram
+    // Geometry: origin at (42, 196)
+    // Supply: P = 176 - 0.5*(x-42)  (in SVG y coords, lower y = higher price)
+    // Demand: P = 26 + 0.56*(x-60)
+    function updateTariffChart(rawT) {
+      const t = Number(rawT);
+      document.getElementById('tariffVal').textContent = `t = ${t}`;
+
+      const yPw = 140; // world price line
+      const yPt = yPw - t * 2.4; // tariff price line (t=20 -> y=92)
+
+      // Exact curve intersections
+      // S: y = 176 - 0.5597*(x - 42) -> xS(y) = 42 + (176 - y) / 0.5597
+      // D: y = 26 + 0.5597*(x - 60)  -> xD(y) = 60 + (y - 26) / 0.5597
+      const slope = 150 / 268; // 0.5597
+      const xS0 = 42 + (176 - yPw) / slope;
+      const xD0 = 60 + (yPw - 26) / slope;
+      const xS1 = 42 + (176 - yPt) / slope;
+      const xD1 = 60 + (yPt - 26) / slope;
+
+      document.getElementById('linePt').setAttribute('y1', yPt);
+      document.getElementById('linePt').setAttribute('y2', yPt);
+      document.getElementById('linePt').style.opacity = t > 0 ? '1' : '0';
+
+      const lblPt = document.getElementById('labelPt');
+      lblPt.setAttribute('y', yPt + 4);
+      lblPt.style.opacity = t > 0 ? '1' : '0';
+
+      // Shaded polygons
+      const setPts = (id, pts) => document.getElementById(id).setAttribute('points', pts.map(p => p.join(',')).join(' '));
+      if (t > 0) {
+        setPts('areaPS', [[42, yPt], [xS1, yPt], [xS0, yPw], [42, yPw]]);
+        setPts('areaDWL1', [[xS0, yPw], [xS1, yPw], [xS1, yPt]]);
+        setPts('areaDWL2', [[xD1, yPt], [xD1, yPw], [xD0, yPw]]);
+        const rev = document.getElementById('areaRev');
+        rev.setAttribute('x', xS1);
+        rev.setAttribute('y', yPt);
+        rev.setAttribute('width', Math.max(0, xD1 - xS1));
+        rev.setAttribute('height', yPw - yPt);
+      } else {
+        setPts('areaPS', []);
+        setPts('areaDWL1', []);
+        setPts('areaDWL2', []);
+        document.getElementById('areaRev').setAttribute('width', 0);
+      }
+
+      // Vertical guides
+      const setV = (id, x, yTop, show) => {
+        const el = document.getElementById(id);
+        el.setAttribute('x1', x); el.setAttribute('x2', x);
+        el.setAttribute('y1', yTop); el.setAttribute('y2', 196);
+        el.style.opacity = show ? '' : '0';
+      };
+      setV('vQs0', xS0, yPw, true);
+      setV('vQd0', xD0, yPw, true);
+      setV('vQs1', xS1, yPt, t > 0);
+      setV('vQd1', xD1, yPt, t > 0);
+
+      document.getElementById('dotQs1').setAttribute('cx', xS1);
+      document.getElementById('dotQs1').setAttribute('cy', yPt);
+      document.getElementById('dotQd1').setAttribute('cx', xD1);
+      document.getElementById('dotQd1').setAttribute('cy', yPt);
+
+      // Relative welfare numbers (scaled nicely for intuition)
+      const scale = 1 / 120;
+      const dPS = ((xS0 - 42) + (xS1 - 42)) * 0.5 * (yPw - yPt) * scale;
+      const revVal = Math.max(0, (xD1 - xS1) * (yPw - yPt) * scale);
+      const dwl1 = 0.5 * (xS1 - xS0) * (yPw - yPt) * scale;
+      const dwl2 = 0.5 * (xD0 - xD1) * (yPw - yPt) * scale;
+      const dwl = dwl1 + dwl2;
+      const dCS = -(dPS + revVal + dwl);
+
+      document.getElementById('kpiCS').textContent = t === 0 ? '0' : `${dCS.toFixed(1)}`;
+      document.getElementById('kpiGain').textContent = t === 0 ? '0' : `+${(dPS + revVal).toFixed(1)}`;
+      document.getElementById('kpiDWL').textContent = t === 0 ? '0' : `−${dwl.toFixed(1)}`;
+
+      const sumEl = document.getElementById('tariffSummary');
+      if (t === 0) {
+        sumEl.innerHTML = '<strong>Szabadkereskedelem (t = 0):</strong> A belföldi ár megegyezik a világpiaci árral (Pᵥ). <strong>Nincs holtteher-veszteség</strong>, a fogyasztói többlet maximális, az erőforrás-allokáció hatékony.';
+      } else {
+        sumEl.innerHTML = `<strong>Vám / kilépés (t = ${t}):</strong> A belföldi ár emelkedik (Pᵥ → Pᵥ+t), az import szűkül. A fogyasztói többlet csökkenése (<strong>${dCS.toFixed(1)}</strong>) mindig nagyobb, mint a termelői többlet és a vámbevétel összege (<strong>+${(dPS+revVal).toFixed(1)}</strong>) → <strong>nettó holtteher-veszteség: −${dwl.toFixed(1)}</strong>.`;
+      }
     }
 
     function goHome() {
