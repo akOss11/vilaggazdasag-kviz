@@ -851,6 +851,195 @@
     @media (max-width: 520px) { .mini-grid { grid-template-columns: 1fr; } }
     .mini-card { background: var(--surface-2); border-radius: 11px; padding: 10px 11px; font-size: 12.8px; line-height: 1.45; }
     .mini-card strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+    /* Swipeable 3D Flip Deck */
+    .deck-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 6px 0 10px;
+    }
+
+    .deck-stage {
+      position: relative;
+      height: 270px;
+      perspective: 1100px;
+      user-select: none;
+      -webkit-user-select: none;
+      margin: 4px 0 14px;
+    }
+
+    @media (max-width: 420px) {
+      .deck-stage { height: 290px; }
+    }
+
+    .swipe-wrap {
+      position: absolute;
+      inset: 0;
+      touch-action: pan-y;
+      cursor: grab;
+      will-change: transform, opacity;
+    }
+
+    .swipe-wrap:active { cursor: grabbing; }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--primary-soft);
+      border-color: rgba(37, 99, 235, 0.4);
+    }
+
+    .face-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .face-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .flip-back .face-badge {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .face-topic {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .face-content {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.42;
+      text-align: center;
+      padding: 12px 4px;
+      margin: auto 0;
+    }
+
+    .flip-back .face-content {
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .face-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .swipe-stamp {
+      position: absolute;
+      top: 16px;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      border: 2.5px solid;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .swipe-stamp.left {
+      right: 16px;
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      transform: rotate(10deg);
+    }
+
+    .swipe-stamp.right {
+      left: 16px;
+      color: var(--success);
+      border-color: var(--success);
+      background: var(--success-soft);
+      transform: rotate(-10deg);
+    }
+
+    .deck-controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+    }
+
+    .deck-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .deck-btn:active { transform: scale(0.96); }
+    .deck-btn.no { color: var(--danger); border-color: rgba(220,38,38,0.3); background: var(--danger-soft); }
+    .deck-btn.yes { color: var(--success); border-color: rgba(22,163,74,0.3); background: var(--success-soft); }
+    .deck-btn.flip { padding: 11px 14px; }
+
+    .deck-empty {
+      height: 100%;
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: var(--success-soft);
+    }
   </style>
 </head>
 <body>
@@ -1265,15 +1454,37 @@
 
       <div class="card">
         <div class="flex-between">
-          <div class="section-title" style="margin:0;">🃏 A 40 „biztos pont” – kérdezős kártyák</div>
+          <div class="section-title" style="margin:0;">🃏 A 40 „biztos pont” – kártyapakli</div>
           <button class="link-btn" onclick="resetPassChecks()">Reset</button>
         </div>
-        <div class="pill-row" style="margin-top:8px; margin-bottom:10px;">
-          <button class="pill active" id="fcFilterAll" onclick="setPassFilter('all')">Összes (40)</button>
-          <button class="pill" id="fcFilterTodo" onclick="setPassFilter('todo')">Csak ami még nem megy</button>
-          <button class="pill" onclick="toggleAllFlashcards()" id="fcToggleAllBtn">Mindent kinyit</button>
+        <div class="pill-row" style="margin-top:8px; margin-bottom:8px;">
+          <button class="pill active" id="passModeDeckBtn" onclick="setPassViewMode('deck')">🃏 Pakli (húzogatós)</button>
+          <button class="pill" id="passModeListBtn" onclick="setPassViewMode('list')">📋 Lista</button>
         </div>
-        <div id="passChecklist"></div>
+
+        <!-- SWIPEABLE DECK -->
+        <div id="passDeckWrap">
+          <div class="deck-meta">
+            <span id="deckRemain">Hátravan: 40</span>
+            <span>← Vissza · Jobbra: Tudom →</span>
+          </div>
+          <div class="deck-stage" id="deckStage"></div>
+          <div class="deck-controls" id="deckControls">
+            <button class="deck-btn no" onclick="animateSwipe('left')">← Vissza</button>
+            <button class="deck-btn flip" onclick="flipCurrentCard()">🔄 Fordít</button>
+            <button class="deck-btn yes" onclick="animateSwipe('right')">Tudom →</button>
+          </div>
+        </div>
+
+        <!-- LIST VIEW -->
+        <div id="passListWrap" class="hidden">
+          <div class="pill-row" style="margin-top:4px; margin-bottom:10px;">
+            <button class="pill active" id="fcFilterAll" onclick="setPassFilter('all')">Összes (40)</button>
+            <button class="pill" id="fcFilterTodo" onclick="setPassFilter('todo')">Csak ami még nem megy</button>
+            <button class="pill" onclick="toggleAllFlashcards()" id="fcToggleAllBtn">Mindent kinyit</button>
+          </div>
+          <div id="passChecklist"></div>
+        </div>
       </div>
     </div>
 
@@ -4085,7 +4296,8 @@ const QUESTIONS = [
         updateTariffChart(document.getElementById('tariffSlider').value);
       } else if (tab === 'pass') {
         showView('passView');
-        renderPassChecklist();
+        if (passViewMode === 'deck') renderPassDeck();
+        else renderPassChecklist();
       } else {
         showView('homeView');
         renderHome();
@@ -4210,6 +4422,182 @@ const QUESTIONS = [
       renderPassChecklist();
     }
 
+    let passViewMode = 'deck';
+    let passQueue = [];
+    let passFlipped = false;
+    let swipeBusy = false;
+
+    function getAllPassItemsFlat() {
+      const out = [];
+      PASS_GROUPS.forEach(g => g.items.forEach(it => out.push({ ...it, group: g.title })));
+      return out;
+    }
+
+    function syncPassQueue(forceReset) {
+      const done = loadPassChecks();
+      if (forceReset || passQueue.length === 0) {
+        passQueue = getAllPassItemsFlat().filter(it => !done.has(it.id));
+      } else {
+        passQueue = passQueue.filter(it => !done.has(it.id));
+      }
+    }
+
+    function setPassViewMode(m) {
+      passViewMode = m;
+      document.getElementById('passModeDeckBtn').classList.toggle('active', m === 'deck');
+      document.getElementById('passModeListBtn').classList.toggle('active', m === 'list');
+      document.getElementById('passDeckWrap').classList.toggle('hidden', m !== 'deck');
+      document.getElementById('passListWrap').classList.toggle('hidden', m !== 'list');
+      if (m === 'deck') renderPassDeck();
+      else renderPassChecklist();
+    }
+
+    function renderPassDeck() {
+      const done = loadPassChecks();
+      const total = getAllPassItemsFlat().length;
+      const pct = Math.round((done.size / total) * 100);
+      document.getElementById('passProgressText').textContent = `${done.size} / ${total} (${pct}%)`;
+      document.getElementById('passProgressFill').style.width = `${pct}%`;
+
+      syncPassQueue(false);
+      document.getElementById('deckRemain').textContent = `Hátravan a pakliban: ${passQueue.length} db`;
+
+      const stage = document.getElementById('deckStage');
+      const ctrls = document.getElementById('deckControls');
+      passFlipped = false;
+      swipeBusy = false;
+
+      if (passQueue.length === 0) {
+        ctrls.classList.add('hidden');
+        stage.innerHTML = `
+          <div class="deck-empty">
+            <div style="font-size:36px; margin-bottom:6px;">🎉</div>
+            <strong style="font-size:17px; margin-bottom:6px;">Végigértél mind a 40 kártyán!</strong>
+            <span class="text-muted" style="font-size:13px; margin-bottom:14px;">Ha most lefutsz egy 45-ös villámkvízt, nagyon jó eséllyel megvan a kettes.</span>
+            <button class="btn btn-primary" style="width:auto; padding:10px 18px;" onclick="resetPassChecks()">Újra elölről</button>
+          </div>
+        `;
+        return;
+      }
+
+      ctrls.classList.remove('hidden');
+      const item = passQueue[0];
+      stage.innerHTML = `
+        <div class="swipe-wrap" id="activeSwipe">
+          <div class="swipe-stamp right" id="stampRight">✓ TUDOM</div>
+          <div class="swipe-stamp left" id="stampLeft">↺ VISSZA</div>
+          <div class="flip-card" id="activeFlip">
+            <div class="flip-face flip-front">
+              <div class="face-top">
+                <span class="face-badge">KÉRDÉS</span>
+                <span class="face-topic">${item.group}</span>
+              </div>
+              <div class="face-content">${item.q}</div>
+              <div class="face-hint">Koppints a fordításhoz 🔄</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="face-top">
+                <span class="face-badge">VÁLASZ</span>
+                <span class="face-topic">${item.group}</span>
+              </div>
+              <div class="face-content">${item.a}</div>
+              <div class="face-hint">← Vissza a pakliba · Jobbra: Tudom →</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      attachSwipeHandlers();
+    }
+
+    function flipCurrentCard() {
+      const fc = document.getElementById('activeFlip');
+      if (!fc || swipeBusy) return;
+      passFlipped = !passFlipped;
+      fc.classList.toggle('flipped', passFlipped);
+    }
+
+    function animateSwipe(dir) {
+      if (swipeBusy || passQueue.length === 0) return;
+      const wrap = document.getElementById('activeSwipe');
+      if (!wrap) return;
+      swipeBusy = true;
+      const stR = document.getElementById('stampRight');
+      const stL = document.getElementById('stampLeft');
+      if (dir === 'right') { stR.style.opacity = '1'; stL.style.opacity = '0'; }
+      else { stL.style.opacity = '1'; stR.style.opacity = '0'; }
+
+      wrap.style.transition = 'transform 0.28s ease-out, opacity 0.28s ease-out';
+      wrap.style.transform = `translateX(${dir === 'right' ? 380 : -380}px) rotate(${dir === 'right' ? 18 : -18}deg)`;
+      wrap.style.opacity = '0';
+
+      setTimeout(() => {
+        const cur = passQueue.shift();
+        if (dir === 'right') {
+          const done = loadPassChecks();
+          done.add(cur.id);
+          savePassChecks(done);
+        } else {
+          // Put back at the end of the queue!
+          passQueue.push(cur);
+        }
+        renderPassDeck();
+      }, 250);
+    }
+
+    function attachSwipeHandlers() {
+      const wrap = document.getElementById('activeSwipe');
+      const stR = document.getElementById('stampRight');
+      const stL = document.getElementById('stampLeft');
+      if (!wrap) return;
+
+      let startX = 0, startY = 0, dx = 0, dragging = false, moved = false;
+
+      wrap.addEventListener('pointerdown', (e) => {
+        if (swipeBusy) return;
+        dragging = true; moved = false;
+        startX = e.clientX; startY = e.clientY; dx = 0;
+        wrap.style.transition = 'none';
+        try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+        // Only hijack horizontal swipe
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) * 0.7) {
+          wrap.style.transform = `translateX(${dx}px) rotate(${dx * 0.045}deg)`;
+          const ratio = Math.min(1, Math.max(0, (Math.abs(dx) - 20) / 70));
+          stR.style.opacity = dx > 0 ? ratio : 0;
+          stL.style.opacity = dx < 0 ? ratio : 0;
+        }
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) {
+          flipCurrentCard();
+          return;
+        }
+        if (dx > 85) {
+          animateSwipe('right');
+        } else if (dx < -85) {
+          animateSwipe('left');
+        } else {
+          wrap.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+          wrap.style.transform = 'translateX(0px) rotate(0deg)';
+          stR.style.opacity = 0;
+          stL.style.opacity = 0;
+        }
+      };
+
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+    }
+
     function renderPassChecklist() {
       const done = loadPassChecks();
       const box = document.getElementById('passChecklist');
@@ -4253,12 +4641,14 @@ const QUESTIONS = [
               e.stopPropagation();
               const cur = loadPassChecks(); cur.add(it.id); savePassChecks(cur);
               passOpenSet.delete(it.id);
+              syncPassQueue(false);
               renderPassChecklist();
             };
             card.querySelector('.fc-btn.again').onclick = (e) => {
               e.stopPropagation();
               const cur = loadPassChecks(); cur.delete(it.id); savePassChecks(cur);
               passOpenSet.delete(it.id);
+              syncPassQueue(true);
               renderPassChecklist();
             };
           }
@@ -4277,7 +4667,9 @@ const QUESTIONS = [
       if (!confirm('Törlöd a Kettes mód kártya-eredményeit?')) return;
       savePassChecks(new Set());
       passOpenSet.clear();
-      renderPassChecklist();
+      syncPassQueue(true);
+      if (passViewMode === 'deck') renderPassDeck();
+      else renderPassChecklist();
     }
 
     function startPassQuiz() {
@@ -4566,6 +4958,12 @@ const QUESTIONS = [
 
     // Keyboard shortcuts
     document.addEventListener('keydown', e => {
+      // Deck shortcuts when Kettes mod is open
+      if (!document.getElementById('passView').classList.contains('hidden') && passViewMode === 'deck') {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); animateSwipe('left'); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); animateSwipe('right'); return; }
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCurrentCard(); return; }
+      }
       if (document.getElementById('quizView').classList.contains('hidden')) return;
       if (['1','2','3','4'].includes(e.key) && !state.answeredCurrent) {
         const idx = parseInt(e.key, 10) - 1;
