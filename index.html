@@ -790,6 +790,67 @@
 
     .tpl-box p { margin: 0 0 8px; }
     .tpl-box p:last-child { margin-bottom: 0; }
+
+    /* Interactive Question Flashcards inside Pass Mode */
+    .fc-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      margin-bottom: 8px;
+      transition: all 0.15s;
+    }
+
+    .fc-card.known {
+      background: var(--success-soft);
+      border-color: rgba(22,163,74,0.32);
+    }
+
+    .fc-q {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .fc-a {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .fc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .fc-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fc-btn.ok { background: var(--success); border-color: var(--success); color: #fff; }
+    .fc-btn.again { background: var(--warning-soft); border-color: rgba(217,119,6,0.35); color: var(--warning); }
+    .fc-status { font-size: 13px; flex-shrink: 0; }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    @media (max-width: 520px) { .mini-grid { grid-template-columns: 1fr; } }
+    .mini-card { background: var(--surface-2); border-radius: 11px; padding: 10px 11px; font-size: 12.8px; line-height: 1.45; }
+    .mini-card strong { display: block; margin-bottom: 4px; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -1109,14 +1170,14 @@
     <!-- PASS (KETTES MÓD) VIEW -->
     <div id="passView" class="hidden">
       <div class="card pass-hero">
-        <h2>🛟 Kettes mód – Minimális energia, biztos 51%+</h2>
-        <p>Nem kell mind a 220 kérdést megtanulni. Itt van <strong>csak az a 40 legfontosabb tény</strong> + egy <strong>30 kérdéses villámkvíz</strong> + egy <strong>bemásolható esszésablon</strong>, amivel reálisan összerakod a kettest (51–63%).</p>
+        <h2>🛟 Kettes mód – Minden egy helyen (51%+)</h2>
+        <p>Nem kell mind a 220 kérdést megtanulni. Itt van a <strong>45 legfontosabb vizsgakérdés</strong>, a <strong>40 kérdezős villámkártya</strong>, a <strong>fix vizsgaábra</strong> és a <strong>mentőöv esszésablon</strong> – egyetlen fülön!</p>
         <div class="btn-row" style="margin-top: 14px;">
-          <button class="btn btn-success" onclick="startPassQuiz()">⚡ Kettes Villámkvíz indítása (30 kérdés)</button>
+          <button class="btn btn-success" onclick="startPassQuiz()">⚡ Kettes Villámkvíz indítása (45 kérdés)</button>
         </div>
         <div style="margin-top: 12px;">
           <div class="flex-between" style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">
-            <span>Puska pipálva</span>
+            <span>Villámkártyákból biztosan megvan</span>
             <span id="passProgressText">0 / 40 (0%)</span>
           </div>
           <div class="progress-track" style="margin-bottom: 0;">
@@ -1126,20 +1187,91 @@
       </div>
 
       <div class="card">
-        <div class="section-title">📝 Mentőöv esszésablon (bármelyik kérdésre ráhúzható)</div>
-        <p style="margin:0 0 8px; font-size:13.5px; color:var(--text-muted);">Ha megakadsz az esszében, ezt a 4 rövid blokkot írd le a kérdéshez igazítva – már önmagában erős részpontokat ér:</p>
+        <div class="flex-between">
+          <div class="section-title" style="margin:0;">📊 A fix vizsgaábra (szabadkereskedelem vs. vám)</div>
+          <button class="link-btn" onclick="openTab('essay')">Csúszkás ábra →</button>
+        </div>
+        <div class="svg-wrap" style="margin: 8px 0 10px;">
+          <svg viewBox="0 0 360 220" aria-label="Szabadkereskedelem és vám vázlatos ábra">
+            <line x1="42" y1="190" x2="342" y2="190" stroke="currentColor" stroke-width="1.6" opacity="0.65" />
+            <line x1="42" y1="190" x2="42" y2="18" stroke="currentColor" stroke-width="1.6" opacity="0.65" />
+            <text x="336" y="208" font-size="11" fill="currentColor" opacity="0.7" text-anchor="end">Mennyiség (Q)</text>
+            <text x="12" y="24" font-size="11" fill="currentColor" opacity="0.7">Ár (P)</text>
+            <!-- Shaded areas for t=12 -->
+            <polygon points="42,108 158,108 106,138 42,138" fill="#22c55e" fill-opacity="0.32" />
+            <rect x="158" y="108" width="90" height="30" fill="#3b82f6" fill-opacity="0.30" />
+            <polygon points="106,138 158,138 158,108" fill="#ef4444" fill-opacity="0.45" />
+            <polygon points="248,108 248,138 300,138" fill="#ef4444" fill-opacity="0.45" />
+            <!-- Supply & Demand -->
+            <line x1="42" y1="175" x2="306" y2="24" stroke="#16a34a" stroke-width="2.5" />
+            <text x="298" y="21" font-size="11" font-weight="700" fill="#16a34a">S</text>
+            <line x1="60" y1="24" x2="328" y2="175" stroke="#2563eb" stroke-width="2.5" />
+            <text x="316" y="185" font-size="11" font-weight="700" fill="#2563eb">D</text>
+            <!-- Price lines -->
+            <line x1="42" y1="138" x2="332" y2="138" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5,4" opacity="0.75" />
+            <text x="37" y="142" font-size="11" font-weight="700" fill="currentColor" text-anchor="end">Pᵥ</text>
+            <line x1="42" y1="108" x2="332" y2="108" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4,3" />
+            <text x="37" y="112" font-size="10.5" font-weight="700" fill="#ef4444" text-anchor="end">Pᵥ+t</text>
+            <!-- Labels inside shapes -->
+            <text x="90" y="126" font-size="9.5" font-weight="700" fill="#16a34a" text-anchor="middle">Term.+</text>
+            <text x="203" y="126" font-size="9.5" font-weight="700" fill="#2563eb" text-anchor="middle">Vámbevétel</text>
+            <text x="144" y="133" font-size="8.5" font-weight="800" fill="#dc2626" text-anchor="middle">HTV</text>
+            <text x="263" y="133" font-size="8.5" font-weight="800" fill="#dc2626" text-anchor="middle">HTV</text>
+          </svg>
+        </div>
+        <div class="legend-row" style="margin-bottom:8px;">
+          <span><span class="legend-dot" style="background:rgba(34,197,94,0.65);"></span>Termelői többlet (+)</span>
+          <span><span class="legend-dot" style="background:rgba(59,130,246,0.65);"></span>Vámbevétel (+)</span>
+          <span><span class="legend-dot" style="background:rgba(239,68,68,0.75);"></span>HTV = Holtteher-veszteség (−)</span>
+        </div>
         <div class="tpl-box">
+          <p><strong>A 3 biztos mondat, amit fejből írj le az ábrához:</strong></p>
+          <p>1. Vám bevezetésekor (vagy EU-kilépéskor) a belföldi ár nő (<strong>Pᵥ → Pᵥ+t</strong>), az import csökken.</p>
+          <p>2. A termelői többlet nő és állami vámbevétel is keletkezik, <strong>de a fogyasztói többlet csökkenése mindig nagyobb</strong> ezeknél.</p>
+          <p>3. Emiatt két <strong>holtteher-veszteség háromszög (HTV)</strong> jelenik meg → össztársadalmi szinten <strong>nettó jóléti veszteség</strong>!</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📝 Mentőöv esszésablon + mini puskakártyák</div>
+        <div class="tpl-box" style="margin-top:0;">
           <p><strong>1. Nyitás:</strong> „A kérdés nem fekete-fehér: rövid távon egyes csoportok nyerhetnek, de össztársadalmi szinten mérlegelni kell az előnyöket és a veszteségeket.”</p>
-          <p><strong>2. A 3 biztos mondat az ábráról:</strong> „Vám bevezetésekor (vagy EU-kilépéskor) a belföldi ár nő (Pᵥ → Pᵥ+t), az import csökken. A termelői többlet nő és vámbevétel is keletkezik, <strong>de a fogyasztói többlet csökkenése ezeknél mindig nagyobb</strong>. Emiatt két <strong>holtteher-veszteség háromszög</strong> jelenik meg, vagyis nettó jóléti veszteség keletkezik.”</p>
-          <p><strong>3. Pro (szabadkereskedelem / EU):</strong> „Az egységes piac (~446 millió fogyasztó) növeli a versenyt, a hatékonyságot, az FDI-t, a választékot és a GDP/főt.”</p>
-          <p><strong>4. Kontra &amp; lezárás:</strong> „Hátrány a költségvetési befizetés, a szuverenitás csökkenése és a közös szabályozási teher (pl. CAP), de kis, nyitott gazdaságoknál hosszú távon a bentmaradás / szabadkereskedelem előnye általában nagyobb.”</p>
+          <p><strong>2. Ábra:</strong> Fenti 3 mondat (fogyasztói többlet ↓ > termelői ↑ + vámbevétel → HTV!).</p>
+          <p><strong>3. Pro &amp; Kontra:</strong> Válassz 2–2 pontot az alábbi kis kártyákból, és zárd le 1–2 mondattal!</p>
+        </div>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <strong>EU-kilépés (UK / Mo. / Görögo.)</strong>
+            <em>Mellette:</em> nincs befizetés, önálló FTA, kevesebb EU-szabály, saját bevándorlás-kontroll.<br>
+            <em>Ellene:</em> egységes piac elvesztése (~446M fogy.), FDI ↓, vámok/HTV, Mo.-nál kohéziós pénz ↓.
+          </div>
+          <div class="mini-card">
+            <strong>EU-csatlakozás (Ukrajna / Szerbia)</strong>
+            <em>Előny:</em> piacméret, FDI, kohéziós fejlődés, biztonság, jogállamiság.<br>
+            <em>Kockázat:</em> óriási költségvetési teher, CAP-vita, agyelszívás, bővítés vs. mélyítés.
+          </div>
+          <div class="mini-card">
+            <strong>Protekcionizmus 3 érvecsoport</strong>
+            1. <em>Gazd.-on kívüli:</em> nemzetbiztonság, kultúra, környezet.<br>
+            2. <em>Megalapozatlan:</em> merkantilizmus, érdekcsoport, olcsó munka.<br>
+            3. <em>Megalapozható:</em> optimális vám (csak nagy ország!), kiskorú iparág.
+          </div>
+          <div class="mini-card">
+            <strong>Fontaine 6 pillére (Miért EU?)</strong>
+            Béke · Európa egyesítése · Biztonság · Szolidaritás · Azonosságtudat/sokféleség · Értékek (Alapjogi Charta, 2000).
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="flex-between">
-          <div class="section-title" style="margin:0;">A 40 legfontosabb „biztos pont” tény</div>
-          <button class="link-btn" onclick="resetPassChecks()">Pipák törlése</button>
+          <div class="section-title" style="margin:0;">🃏 A 40 „biztos pont” – kérdezős kártyák</div>
+          <button class="link-btn" onclick="resetPassChecks()">Reset</button>
+        </div>
+        <div class="pill-row" style="margin-top:8px; margin-bottom:10px;">
+          <button class="pill active" id="fcFilterAll" onclick="setPassFilter('all')">Összes (40)</button>
+          <button class="pill" id="fcFilterTodo" onclick="setPassFilter('todo')">Csak ami még nem megy</button>
+          <button class="pill" onclick="toggleAllFlashcards()" id="fcToggleAllBtn">Mindent kinyit</button>
         </div>
         <div id="passChecklist"></div>
       </div>
@@ -3962,90 +4094,95 @@ const QUESTIONS = [
 
     // ======================== KETTES MÓD (51%+) ========================
     const PASS_STORE_KEY = 'vg_eu_pass_checks_v1';
+    let passFilter = 'all';
+    let passOpenSet = new Set();
+    let passAllOpen = false;
+
     const PASS_GROUPS = [
       {
         title: '1–2. Világgazdaság & globalizáció',
         items: [
-          { id: 'p1', html: '<strong>GDP:</strong> 1 országban, 1 év alatt előállított végső javak értéke; <strong>GDP/fő</strong> ≈ átlagos életszínvonal.' },
-          { id: 'p2', html: '<strong>Inputpiacok:</strong> tőke, munka, föld (ezekből lesz az output).' },
-          { id: 'p3', html: '<strong>Világbank 4 csoportja:</strong> előző évi GNI/fő (Atlas-módszer), minden év július 1-jén frissül.' },
-          { id: 'p4', html: '<strong>FDI:</strong> külföldi működőtőke-befektetés. Fő központok: <strong>New York, London, Tokió</strong>.' },
-          { id: 'p5', html: '<strong>TNC-k:</strong> transznacionális vállalatok – ma a nemzetközi kereskedelem főszereplői.' },
-          { id: 'p6', html: '<strong>Glokalizáció:</strong> globalizáció + helyi hagyományok együttes létezése és kölcsönhatása.' },
+          { id: 'p1', q: 'Mi a különbség a GDP és a GDP/fő között?', a: '<strong>GDP:</strong> 1 országban, 1 év alatt előállított végső javak értéke. <strong>GDP/fő:</strong> elosztva a népességgel ≈ átlagos életszínvonal.' },
+          { id: 'p2', q: 'Melyik a 3 alapvető inputpiac (termelési tényező)?', a: '<strong>Tőke, munka, föld</strong> – ezekből állítjuk elő az outputokat.' },
+          { id: 'p3', q: 'Mi alapján és mikor frissíti a Világbank a 4 jövedelmi csoportot?', a: 'Az előző évi egy főre jutó <strong>GNI</strong> alapján (Atlas-módszer), minden év <strong>július 1-jén</strong>.' },
+          { id: 'p4', q: 'Mit jelent az FDI, és melyik a 3 fő pénzügyi központ?', a: 'Külföldi működőtőke-befektetés (Foreign Direct Investment). 3 világváros: <strong>New York, London, Tokió</strong>.' },
+          { id: 'p5', q: 'Kik ma a nemzetközi kereskedelem főszereplői?', a: 'A <strong>transznacionális vállalatok (TNC-k)</strong> – a kereskedelem jórészt vállalaton belül vagy vállalatok között zajlik.' },
+          { id: 'p6', q: 'Mit jelent a „glokalizáció”?', a: 'A globalizáció és a helyi hagyományok/sokszínűség <strong>együttes létezése és kölcsönös formálása</strong>.' },
         ]
       },
       {
         title: '3–4. Történelem: kapitalizmus, ipari forr., gyarmatosítás',
         items: [
-          { id: 'p7', html: '<strong>1347–1351 bubópestis:</strong> Európa ¼-e meghalt → munkaerőhiány, meggyengült jobbágyság.' },
-          { id: 'p8', html: '<strong>Kapitalizmus kezdete:</strong> Észak-Itália (városállamok) + Hanza-szövetség (Északi-/Balti-tenger).' },
-          { id: 'p9', html: '<strong>1648 vesztfáliai béke:</strong> legalizálta a nemzetállamot és a be nem avatkozás elvét.' },
-          { id: 'p10', html: '<strong>Ipari forradalom:</strong> Britanniában (textilipar), kontinensre ~50 évvel később; <strong>Japán: 1868</strong>.' },
-          { id: 'p11', html: '<strong>1494 Tordesillas:</strong> Újvilág (spanyol–portugál). <strong>1884 Berlini Konf.:</strong> Afrika felosztása.' },
-          { id: 'p12', html: '<strong>Gyarmatosítás 2 hulláma:</strong> 1. Spanyol/Portugál; 2. Brit/Francia. (Kínát formálisan sosem gyarmatosították.)' },
+          { id: 'p7', q: 'Milyen gazdasági hatása volt az 1347–1351-es bubópestisnek?', a: 'Európa lakosságának <strong>¼-e meghalt</strong> → munkaerőhiány, meggyengült jobbágyság, jobbágyok elvándorlása.' },
+          { id: 'p8', q: 'Hol kezdődött a kapitalizmus, és mi volt a Hanza-szövetség?', a: '<strong>Észak-Itáliában</strong> (városállamok). A Hanza-szövetség az Északi- és Balti-tenger menti városok kereskedelmi ligája volt.' },
+          { id: 'p9', q: 'Mit legalizált az 1648-as vesztfáliai béke?', a: 'A <strong>nemzetállamot</strong> és a <strong>be nem avatkozás elvét</strong> a nemzetközi politikában.' },
+          { id: 'p10', q: 'Hol és melyik ágazatban indult az ipari forradalom, és mikor kapcsolódott be Japán?', a: '<strong>Britanniában</strong> (textilipar); a kontinensre ~50 évvel később. <strong>Japán: 1868</strong>.' },
+          { id: 'p11', q: 'Mit osztott fel az 1494-es Tordesillas-i egyezmény és az 1884-es Berlini Konferencia?', a: '<strong>1494 Tordesillas:</strong> Újvilág (spanyol–portugál). <strong>1884 Berlin:</strong> Afrika felosztása.' },
+          { id: 'p12', q: 'Kik domináltak a gyarmatosítás 1. és 2. hullámában?', a: '<strong>1. hullám:</strong> Spanyolország & Portugália. <strong>2. hullám:</strong> Nagy-Britannia & Franciaország. (Kínát formálisan sosem gyarmatosították.)' },
         ]
       },
       {
         title: '5. Népesedés & migráció',
         items: [
-          { id: 'p13', html: '<strong>Világ népessége:</strong> ~8,32 mrd (2026); <strong>Ázsia ~60%</strong>, Afrika ~18%, Európa &lt;10%.' },
-          { id: 'p14', html: '<strong>70-es szabály:</strong> duplázódási idő = 70 ÷ éves növekedési ráta (%).' },
-          { id: 'p15', html: '<strong>Malthus:</strong> népesség exponenciálisan, élelem lineárisan nő; <em>preventív</em> (csökkenő szül.) vs. <em>pozitív</em> fék (halál, éhínség).' },
-          { id: 'p16', html: '<strong>DÁE 4 szakasz:</strong> 1. magas/magas → 2. magas szül., csökk. hal. (robbanás!) → 3. csökk. szül. → 4. alacsony/alacsony.' },
-          { id: 'p17', html: '<strong>Migráció:</strong> <em>push</em> (rossz otthon: háború, munkanélk.) vs. <em>pull</em> (jó cél: munka, bér). Baby boom: <strong>1946–1964</strong>.' },
+          { id: 'p13', q: 'Körülbelül mekkora a világ népessége, és hogy oszlik meg a 3 fő kontinens?', a: '<strong>~8,32 milliárd</strong> (2026). <strong>Ázsia ~60%</strong>, Afrika ~18%, Európa <strong>&lt;10%</strong>.' },
+          { id: 'p14', q: 'Mi a „70-es szabály” képlete?', a: 'Duplázódási idő (év) = <strong>70 ÷ éves növekedési ráta (%)</strong>.' },
+          { id: 'p15', q: 'Hogy nő Malthus szerint a népesség és az élelem? Mi a preventív vs. pozitív fék?', a: 'Népesség <strong>exponenciálisan</strong>, élelem <strong>lineárisan</strong>. Preventív = csökkenő termékenység; pozitív = halál, betegség, éhínség, háború.' },
+          { id: 'p16', q: 'Mi a demográfiai átmenet (DÁE) 4 szakasza?', a: '1. magas/magas → <strong>2. magas szül., gyorsan csökk. hal. (robbanás!)</strong> → 3. csökk. szül. → 4. alacsony/alacsony.' },
+          { id: 'p17', q: 'Mi a push vs. pull tényező, és mikor születtek a baby boomerek?', a: '<strong>Push:</strong> rossz otthon (háború, munkanélk.). <strong>Pull:</strong> vonzó cél (munka, bér). Baby boom: <strong>1946–1964</strong>.' },
         ]
       },
       {
         title: '6–8. Erőforrások, energia & környezet',
         items: [
-          { id: 'p18', html: '<strong>Erőforrás vs. készlet:</strong> készlet = ami a <em>mai</em> technológiával és árakon gazdaságosan kitermelhető.' },
-          { id: 'p19', html: '<strong>Közlegelő tragédiája (Garrett Hardin):</strong> korlátlan hozzáférés a közvagyonhoz → túlhasználat, pusztulás.' },
-          { id: 'p20', html: '<strong>Energia arányok:</strong> fejlődők = <strong>80% lakosság / 30% energia</strong>. Olaj 2/3-a: Közel-Kelet.' },
-          { id: 'p21', html: '<strong>Nyersanyagátok:</strong> <em>holland kór</em> (makro) + <em>járadékvadászat/korrupció</em> (pol.gazd.). Döntő: <strong>intézmények minősége!</strong>' },
-          { id: 'p22', html: '<strong>Fenntartható fejlődés:</strong> jelen szükségletek kielégítése a jövő generációk esélyeinek csökkentése nélkül.' },
+          { id: 'p18', q: 'Mi a különbség az „erőforrások” és a „készletek” között?', a: '<strong>Készlet (reserves):</strong> az erőforrások azon része, ami a <em>mai</em> technológiával és árakon gazdaságosan kitermelhető.' },
+          { id: 'p19', q: 'Kié a „közlegelő tragédiája”, és mit jelent?', a: '<strong>Garrett Hardin:</strong> ha egy korlátos közvagyonhoz mindenki korlátlanul hozzáfér, túlhasználat és pusztulás lesz a vége.' },
+          { id: 'p20', q: 'Mekkora a fejlődők aránya a népességből és az energiafogyasztásból?', a: 'Lakosság: <strong>80%</strong>, energiafogyasztás: <strong>30%</strong>. (Kőolaj 2/3-a: Közel-Kelet.)' },
+          { id: 'p21', q: 'Mi a nyersanyagátok két fő csatornája, és mi dönti el, hogy átok vagy áldás?', a: 'Makro: <strong>holland kór</strong>, volatilis árak. Pol.gazd.: <strong>járadékvadászat</strong>, korrupció. Döntő: <strong>az intézmények minősége!</strong>' },
+          { id: 'p22', q: 'Mi a „fenntartható fejlődés” definíciója?', a: 'A jelen generációk szükségleteinek kielégítése <strong>a jövő generációk esélyeinek csökkentése nélkül</strong>.' },
         ]
       },
       {
         title: '9. Integrációelmélet & Miért az EU?',
         items: [
-          { id: 'p23', html: '<strong>4 protekcionista eszköz:</strong> vám (adó), kvóta (mennyiség), dömping (olcsóbb külf. eladás), embargó (zárlat).' },
-          { id: 'p24', html: '<strong>Fogyasztói vs. termelői többlet:</strong> fizetési hajlandóság − ár ↔ ár − határköltség.' },
-          { id: 'p25', html: '<strong>Balassa lépcsők:</strong> preferenciális → szkv. övezet → vámunió → közös piac → egységes piac → gazd. unió → pol. unió.' },
-          { id: 'p26', html: '<strong>Szkv. övezet vs. vámunió:</strong> vámunióban van <strong>közös külső vám</strong> (szkv.-ben nincs → eredetigazolás kell).' },
-          { id: 'p27', html: '<strong>Negatív vs. pozitív integráció:</strong> negatív = akadálylebontás; pozitív = közös intézményépítés.' },
-          { id: 'p28', html: '<strong>Fontaine 6 pillére:</strong> Béke, Egyesítés, Biztonság, Szolidaritás, Azonosságtudat/sokféleség, Értékek. (Mottó: <em>Egyesülve a sokféleségben</em>.)' },
+          { id: 'p23', q: 'Sorold fel a 4 alap protekcionista eszközt!', a: '<strong>Vám</strong> (importadó), <strong>kvóta</strong> (mennyiségi korlát), <strong>dömping</strong> (külf. olcsóbb eladás), <strong>embargó</strong> (áruzárlat).' },
+          { id: 'p24', q: 'Mi a fogyasztói többlet vs. termelői többlet?', a: '<strong>Fogyasztói:</strong> fizetési hajlandóság − tényleges ár. <strong>Termelői:</strong> eladási ár − határköltség.' },
+          { id: 'p25', q: 'Mi Balassa Béla 7 integrációs lépcsőfoka sorrendben?', a: 'Preferenciális → szkv. övezet → vámunió → közös piac → egységes piac → gazdasági unió → politikai unió.' },
+          { id: 'p26', q: 'Mi a fő különbség a szabadkereskedelmi övezet és a vámunió között?', a: 'A <strong>vámunióban közös külső vám</strong> is van. A szkv. övezetben nincs (ezért ott eredetigazolás kell).' },
+          { id: 'p27', q: 'Mi a negatív vs. pozitív integráció?', a: '<strong>Negatív:</strong> korlátok (vámok, kvóták) lebontása. <strong>Pozitív:</strong> új közös intézmények és mechanizmusok kiépítése.' },
+          { id: 'p28', q: 'Mi Fontaine 6 pillére (Miért van szükség az EU-ra)?', a: 'Béke, Egyesítés, Biztonság, Szolidaritás, Azonosságtudat/sokféleség, Értékek. Mottó: <em>Egyesülve a sokféleségben</em>.' },
         ]
       },
       {
         title: '10. Az EU története (kulcs évszámok)',
         items: [
-          { id: 'p29', html: '<strong>1951:</strong> ESzAK. <strong>1957:</strong> Római Szerződések (EGK, EURATOM).' },
-          { id: 'p30', html: '<strong>1966:</strong> Luxemburgi kompromisszum (üres székek). <strong>1968. júl. 1.:</strong> Vámunió.' },
-          { id: 'p31', html: '<strong>1973:</strong> első bővítés. <strong>1979:</strong> első közvetlen EP-választás.' },
-          { id: 'p32', html: '<strong>1987:</strong> Egységes Európai Okmány (cél: 1993. jan. 1. egységes piac).' },
-          { id: 'p33', html: '<strong>1993:</strong> Maastrichti Szerződés (3 pillér). <strong>2002. jan. 1.:</strong> euró készpénz.' },
-          { id: 'p34', html: '<strong>2004:</strong> +10 ország (legnagyobb bővítés). <strong>2009. dec. 1.:</strong> Lisszaboni Szerződés.' },
+          { id: 'p29', q: 'Mikor alapították az ESzAK-ot és a Római Szerződéseket?', a: '<strong>1951:</strong> ESzAK. <strong>1957:</strong> Római Szerződések (EGK, EURATOM).' },
+          { id: 'p30', q: 'Mi történt 1966-ban és 1968. július 1-jén?', a: '<strong>1966:</strong> Luxemburgi kompromisszum (üres székek). <strong>1968. júl. 1.:</strong> Vámunió.' },
+          { id: 'p31', q: 'Mikor volt az első bővítés és az első közvetlen EP-választás?', a: '<strong>1973:</strong> első bővítés. <strong>1979:</strong> első közvetlen EP-választás.' },
+          { id: 'p32', q: 'Mi volt az 1987-es Egységes Európai Okmány (SEA) célja?', a: 'Az egységes piac megvalósítása <strong>1993. január 1-jéig</strong>.' },
+          { id: 'p33', q: 'Mikor lépett hatályba a Maastrichti Szerződés, és mikor lett az euró készpénz?', a: '<strong>1993:</strong> Maastricht (3 pillér). <strong>2002. jan. 1.:</strong> euró készpénz.' },
+          { id: 'p34', q: 'Mikor volt a legnagyobb bővítés (+10), és mikor lépett hatályba a Lisszaboni Szerződés?', a: '<strong>2004:</strong> +10 ország (majd 2007: +2, 2013: +1). <strong>2009. dec. 1.:</strong> Lisszaboni Szerződés.' },
         ]
       },
       {
         title: '11. EU intézmények & hatáskörök',
         items: [
-          { id: 'p35', html: '<strong>3 alapelv:</strong> hatáskör-átruházás, szubszidiaritás, arányosság.' },
-          { id: 'p36', html: '<strong>Hatáskörök:</strong> kizárólagos (vám, verseny, euró, keresk.), megosztott (belső piac, mg., körny., energia), összehangoló (kultúra, oktatás, sport, turizmus).' },
-          { id: 'p37', html: '<strong>Európai Parlament:</strong> 720 képviselő (5 év), elnök Roberta Metsola. Strasbourg (plenáris), Brüsszel (egyéb), Lux (Főtitkárság).' },
-          { id: 'p38', html: '<strong>Európai Tanács:</strong> állam-/kormányfők, elnök António Costa. Irányvonalat ad, <strong>NEM jogalkot!</strong> (Nem = Európa Tanács!)' },
-          { id: 'p39', html: '<strong>Miniszterek Tanácsa:</strong> szakminiszterek, 6 havi rotáció. QMV kettős többség: <strong>55% tagállam + 65% népesség</strong>.' },
-          { id: 'p40', html: '<strong>Bizottság:</strong> 27 biztos, Ursula von der Leyen (<em>szerződések őre</em>). <strong>EUB:</strong> Lux (1952). <strong>EKB:</strong> Frankfurt (1998). <strong>Számvevőszék:</strong> Lux (1977).' },
+          { id: 'p35', q: 'Melyik a 3 alapelv az EU hatáskörgyakorlásában?', a: '<strong>Hatáskör-átruházás</strong>, <strong>szubszidiaritás</strong>, <strong>arányosság</strong>.' },
+          { id: 'p36', q: 'Mondj 2-2 példát a kizárólagos, megosztott és összehangoló hatáskörre!', a: '<strong>Kizárólagos:</strong> vámunió, verseny, euró, keresk. <strong>Megosztott:</strong> belső piac, mg., körny., energia. <strong>Összehangoló:</strong> kultúra, oktatás, sport, turizmus.' },
+          { id: 'p37', q: 'Hány képviselője van az EP-nek, ki az elnöke és hol a 3 székhelye?', a: '<strong>720 fő</strong> (5 év), Roberta Metsola. <strong>Strasbourg</strong> (plenáris), <strong>Brüsszel</strong> (egyéb), <strong>Luxembourg</strong> (Főtitkárság).' },
+          { id: 'p38', q: 'Kik alkotják az Európai Tanácsot, és jogalkot-e?', a: 'Állam-/kormányfők (+ Bizottság elnök + külügyi főképv.), elnök António Costa. <strong>NEM jogalkot!</strong> (Nem = Európa Tanács!)' },
+          { id: 'p39', q: 'Mi a QMV kettős többségi szabálya a Miniszterek Tanácsában?', a: 'Tagállamok legalább <strong>55%-a</strong> + EU népességének legalább <strong>65%-a</strong>. (6 havi rotációs elnökség.)' },
+          { id: 'p40', q: 'Hol a székhelye a Bizottságnak, az EUB-nak, az EKB-nak és a Számvevőszéknek?', a: '<strong>Bizottság:</strong> Brüsszel (27 biztos, „szerződések őre”). <strong>EUB:</strong> Lux (1952). <strong>EKB:</strong> Frankfurt (1998). <strong>Számvevőszék:</strong> Lux (1977).' },
         ]
       }
     ];
 
     const PASS_QUIZ_IDS = [
-      1, 5, 8, 9, 13, 14, 18, 20, 22, 26,
-      30, 33, 34, 40, 45, 46, 48, 50, 52, 56,
-      57, 61, 64, 66, 71, 72, 73, 75, 81, 88,
-      90, 91, 94, 100, 101, 105, 107, 108, 109, 111
-    ].slice(0, 30);
+      1, 5, 8, 9, 13, 14, 15, 18, 20, 22,
+      26, 30, 33, 34, 40, 45, 46, 48, 50, 52,
+      56, 57, 61, 64, 66, 71, 72, 73, 75, 77,
+      80, 81, 88, 90, 91, 94, 95, 100, 101, 102,
+      105, 107, 108, 109, 111
+    ];
 
     function loadPassChecks() {
       try { return new Set(JSON.parse(localStorage.getItem(PASS_STORE_KEY) || '[]')); }
@@ -4056,40 +4193,90 @@ const QUESTIONS = [
       try { localStorage.setItem(PASS_STORE_KEY, JSON.stringify([...set])); } catch (e) {}
     }
 
+    function setPassFilter(f) {
+      passFilter = f;
+      document.getElementById('fcFilterAll').classList.toggle('active', f === 'all');
+      document.getElementById('fcFilterTodo').classList.toggle('active', f === 'todo');
+      renderPassChecklist();
+    }
+
+    function toggleAllFlashcards() {
+      passAllOpen = !passAllOpen;
+      passOpenSet.clear();
+      if (passAllOpen) {
+        PASS_GROUPS.forEach(g => g.items.forEach(it => passOpenSet.add(it.id)));
+      }
+      document.getElementById('fcToggleAllBtn').textContent = passAllOpen ? 'Mindent bezár' : 'Mindent kinyit';
+      renderPassChecklist();
+    }
+
     function renderPassChecklist() {
       const done = loadPassChecks();
       const box = document.getElementById('passChecklist');
       box.innerHTML = '';
       let total = 0;
+      let shown = 0;
       PASS_GROUPS.forEach(g => {
+        const visibleItems = g.items.filter(it => passFilter === 'all' || !done.has(it.id));
+        total += g.items.length;
+        if (!visibleItems.length) return;
         const gt = document.createElement('div');
         gt.className = 'chk-group-title';
         gt.textContent = g.title;
         box.appendChild(gt);
-        g.items.forEach(it => {
-          total++;
+        visibleItems.forEach(it => {
+          shown++;
           const isDone = done.has(it.id);
-          const el = document.createElement('div');
-          el.className = 'chk-item' + (isDone ? ' done' : '');
-          el.onclick = () => {
-            const cur = loadPassChecks();
-            if (cur.has(it.id)) cur.delete(it.id);
-            else cur.add(it.id);
-            savePassChecks(cur);
+          const isOpen = passOpenSet.has(it.id);
+          const card = document.createElement('div');
+          card.className = 'fc-card' + (isDone ? ' known' : '');
+          card.innerHTML = `
+            <div class="fc-q">
+              <span>${it.q}</span>
+              <span class="fc-status">${isDone ? '✅' : (isOpen ? '▴' : '▾')}</span>
+            </div>
+            ${isOpen ? `
+              <div class="fc-a">${it.a}</div>
+              <div class="fc-actions">
+                <button class="fc-btn ok">✅ Tudom</button>
+                <button class="fc-btn again">🔁 Még gyakorlom</button>
+              </div>
+            ` : ''}
+          `;
+          card.querySelector('.fc-q').onclick = () => {
+            if (passOpenSet.has(it.id)) passOpenSet.delete(it.id);
+            else passOpenSet.add(it.id);
             renderPassChecklist();
           };
-          el.innerHTML = `<div class="chk-box">${isDone ? '✓' : ''}</div><div class="chk-text">${it.html}</div>`;
-          box.appendChild(el);
+          if (isOpen) {
+            card.querySelector('.fc-btn.ok').onclick = (e) => {
+              e.stopPropagation();
+              const cur = loadPassChecks(); cur.add(it.id); savePassChecks(cur);
+              passOpenSet.delete(it.id);
+              renderPassChecklist();
+            };
+            card.querySelector('.fc-btn.again').onclick = (e) => {
+              e.stopPropagation();
+              const cur = loadPassChecks(); cur.delete(it.id); savePassChecks(cur);
+              passOpenSet.delete(it.id);
+              renderPassChecklist();
+            };
+          }
+          box.appendChild(card);
         });
       });
+      if (shown === 0) {
+        box.innerHTML = '<p class="text-ok" style="font-size:14px; text-align:center; padding:10px 0;">🎉 Mind a 40 kártyát pipa! Nyomj egy 45-ös villámkvízt, és meglesz a kettes!</p>';
+      }
       const pct = Math.round((done.size / total) * 100);
       document.getElementById('passProgressText').textContent = `${done.size} / ${total} (${pct}%)`;
       document.getElementById('passProgressFill').style.width = `${pct}%`;
     }
 
     function resetPassChecks() {
-      if (!confirm('Törlöd a Kettes mód pipáit?')) return;
+      if (!confirm('Törlöd a Kettes mód kártya-eredményeit?')) return;
       savePassChecks(new Set());
+      passOpenSet.clear();
       renderPassChecklist();
     }
 
